@@ -6,130 +6,195 @@
 <link rel="icon" href="data:,">
 <title>Causal Impact</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: clinical, technical instrument for one analyst; no decoration.
+/* VOICE: technical instrument with a loud, confident face (Kinetic Orange).
    IDEA: a lab protocol binder: numbered steps, each signed off before the next.
    PICTURE: the counterfactual chart (observed vs predicted band) is the core figure.
-   COLOUR and TYPE: black ground, light ink, one pale blue accent for the model, red only for flags; Inter Tight + Inter.
-   LAYOUT: sticky stepper, one step per view, controls above figures, tables right-aligned. */
+   COLOUR and TYPE: home page on electric orange; the tool on black with orange for the model and the next action,
+   alerts as white on red badges. Archivo Black (uppercase) for headings, Space Mono for labels and figures, Inter for text.
+   SHAPE: sharp corners everywhere except pill buttons and pill navigation; 2px borders. */
 :root{color-scheme:dark;
---bg:#000000;--panel:#101214;--ink:#e8eaed;
---muted:#9aa1aa;--line:#262a2f;--accent:#7fb0e0;
---band:rgba(127,176,224,.22);--shade:rgba(232,234,237,.07);
---flag:#ff6b6b;--ok:#6fcf97;--grid:#1a1d21;
---line-hover:#3a4047;--accent-hover:#94bfe8}
+--bg:#000000;--panel:#0d0d0d;--panel-2:#161616;--ink:#ffffff;
+--muted:#a3a3a3;--line:#2a2a2a;--line-strong:#3d3d3d;--accent:#ff4d00;--accent-hover:#ff6a2b;--on-accent:#000000;
+--band:rgba(255,77,0,.24);--shade:rgba(255,255,255,.06);
+--flag:#ff5c74;--flag-bg:#cf1b30;--ok:#6fcf97;--grid:#1c1c1c;--line-hover:#ffffff;
+--display:"Archivo Black","Arial Black",Impact,sans-serif;--mono:"Space Mono",ui-monospace,Menlo,monospace;--sans:Inter,system-ui,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.15;margin:0}
-h1{font-size:20px}h2{font-size:24px;margin-bottom:4px}h3{font-size:16px;margin:22px 0 8px}
+::selection{background:var(--accent);color:var(--on-accent)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:-.04em;line-height:.9;margin:0}
+h1{font-size:20px}h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}h3{font-size:17px;margin:26px 0 10px}
 p{margin:6px 0}.muted{color:var(--muted)}.small{font-size:13px}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:14px;padding:10px max(3vw,16px);flex-wrap:wrap}
+.mono{font-family:var(--mono);letter-spacing:-.02em}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(3vw,16px);flex-wrap:wrap}
 .bar .sp{flex:1}
+.bar .btn,.bar>button{min-height:38px;padding:5px 14px;font-size:12px}
+.bar h1 a{color:var(--ink);text-decoration:none}.bar h1 a:hover{color:var(--accent)}
+#engv{font-family:var(--mono);font-size:12px;letter-spacing:-.02em;text-transform:uppercase}
 .steps{display:flex;gap:2px;overflow-x:auto;padding:0 max(3vw,16px);position:relative}
-.steps a{flex:none;display:flex;flex-direction:column;padding:8px 14px 9px;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;font-size:14px}
-.steps a b{font-weight:500;color:var(--ink)}.steps a span{font-size:12px}
+.steps a{flex:none;display:flex;flex-direction:column;padding:9px 14px 10px;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;font-family:var(--mono);letter-spacing:-.02em}
+.steps a b{font-weight:700;color:var(--ink);font-size:13px;text-transform:uppercase}.steps a span{font-size:12px}
 .steps a.on b{color:var(--accent)}
 .steps a b{transition:color .2s ease}
-.steps .ind{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent);border-radius:2px;pointer-events:none;transition:transform .32s cubic-bezier(.2,.7,.2,1),width .32s cubic-bezier(.2,.7,.2,1),opacity .2s ease}
+.steps .ind{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent);pointer-events:none;transition:transform .32s cubic-bezier(.2,.7,.2,1),width .32s cubic-bezier(.2,.7,.2,1),opacity .2s ease}
 @keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 main.enter{animation:viewIn .26s cubic-bezier(.2,.7,.2,1) both}
 @keyframes toastIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .status.in{animation:toastIn .22s cubic-bezier(.2,.7,.2,1) both}.status.out{opacity:0;transform:translateY(10px);transition:opacity .18s ease,transform .18s ease}
 @keyframes popIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 details.menu[open] .pop{animation:popIn .16s ease both}
-.stepnav a .arr{display:inline-block;transition:transform .2s ease}.stepnav a:hover .arr.r{transform:translateX(3px)}.stepnav a:hover .arr.l{transform:translateX(-3px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.stepnav a .arr{display:inline-block;transition:transform .2s ease}.stepnav a:hover .arr.r{transform:translateX(4px)}.stepnav a:hover .arr.l{transform:translateX(-4px)}
 .steps a .st-ok{color:var(--ok)}.steps a .st-warn{color:var(--flag)}
-main{max-width:1240px;margin:0 auto;padding:24px max(3vw,16px) 80px}
+main{max-width:1240px;margin:0 auto;padding:28px max(3vw,16px) 80px}
 .lead{max-width:760px;color:var(--muted);margin-bottom:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 18px;align-items:end}
-.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 18px;align-items:end}
+.field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);font-family:var(--mono);letter-spacing:-.02em;text-transform:uppercase}
+.field>textarea,.field>input,.field>select{text-transform:none;letter-spacing:normal;font-family:var(--sans)}
 .field.wide{grid-column:1/-1}
 input,select,textarea,button{font:inherit;font-size:15px;color:var(--ink)}
-input[type=text],input[type=number],input[type=date],select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:40px;width:100%}
+input[type=text],input[type=number],input[type=date],select,textarea{background:var(--bg);border:2px solid var(--line);border-radius:0;padding:7px 10px;min-height:42px;width:100%;transition:border-color .15s ease}
+input[type=text]:hover,input[type=number]:hover,input[type=date]:hover,select:hover,textarea:hover{border-color:var(--line-strong)}
 textarea{min-height:64px;resize:vertical}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.check{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px;min-height:40px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:var(--accent)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.check{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:42px}
 .check input{width:18px;height:18px;accent-color:var(--accent)}
-button,.btn{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-height:40px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .1s ease}
+button,.btn{background:transparent;border:2px solid var(--line-strong);border-radius:999px;padding:7px 18px;min-height:42px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .12s ease}
 button:not(:disabled):hover,.btn:hover{border-color:var(--line-hover)}button:not(:disabled):active,.btn:active{transform:translateY(1px)}
-button.primary:not(:disabled):hover,.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:500}
-button:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
-.sec{border-top:1px solid var(--line);margin-top:26px;padding-top:4px}
+button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button.primary:not(:disabled):hover,.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--on-accent)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.danger,.btn.danger{color:var(--flag);border-color:rgba(255,92,116,.55)}
+button.danger:not(:disabled):hover{border-color:var(--flag)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.sec{border-top:2px solid var(--line);margin-top:30px;padding-top:4px}
 fieldset{border:0;padding:0;margin:0;min-width:0}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
-th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-th{font-weight:500;color:var(--muted);font-size:12.5px;white-space:nowrap}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.warnrow td{background:rgba(255,107,107,.09)}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+thead th{border-bottom:2px solid var(--line-strong)}
+th{font-weight:700;color:var(--muted);font-size:12px;white-space:nowrap;font-family:var(--mono);letter-spacing:-.02em;text-transform:uppercase}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.n{font-family:var(--mono);letter-spacing:-.02em;font-size:13px}
+tr.warnrow td{background:rgba(207,27,48,.12)}
 tr.base td{font-weight:600}
-td select{min-height:34px;padding:4px 6px;font-size:13.5px;min-width:150px}
-.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--panel);margin:1px 3px 1px 0;white-space:nowrap}
-.chip.flag{color:var(--flag);background:rgba(255,107,107,.13)}
-.chip.ok{color:var(--ok)}
+td select{min-height:36px;padding:4px 6px;font-size:13.5px;min-width:150px;border-width:1px}
+.chip{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:-.02em;padding:1px 9px;border-radius:999px;border:1px solid var(--line-strong);margin:1px 3px 1px 0;white-space:nowrap;text-transform:uppercase}
+.chip.flag{color:#fff;background:var(--flag-bg);border-color:var(--flag-bg)}
+.chip.ok{color:var(--ok);border-color:rgba(111,207,151,.45)}
 .flags{list-style:none;padding:0;margin:8px 0}.flags li{padding:4px 0 4px 22px;position:relative;font-size:14px}
-.flags li::before{content:"";position:absolute;left:4px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--muted)}
-.flags li.warn::before{background:var(--flag)}.flags li.pass::before{background:var(--ok)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:12px 0}
-.tile{background:var(--panel);border-radius:8px;padding:12px 14px}
-.tile .k{font-size:12.5px;color:var(--muted)}.tile .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end;margin:16px 0 8px}
-.hero .big{font:600 clamp(40px,7vw,64px)/1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.flags li::before{content:"";position:absolute;left:4px;top:11px;width:8px;height:8px;background:var(--muted)}
+.flags li.warn::before{background:var(--flag-bg);box-shadow:0 0 0 2px rgba(207,27,48,.35)}.flags li.pass::before{background:var(--ok)}
+.flags li.warn{color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:14px 0}
+.tile{background:var(--panel);border:2px solid var(--line);padding:12px 14px}
+.tile .k{font-family:var(--mono);font-size:12px;letter-spacing:-.02em;text-transform:uppercase;color:var(--muted)}.tile .v{font-family:var(--display);font-size:24px;letter-spacing:-.03em;white-space:nowrap;margin-top:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end;margin:18px 0 8px}
+.hero .big{font:400 clamp(48px,8vw,88px)/.9 var(--display);letter-spacing:-.04em;color:var(--accent)}
 .legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-.legend div{padding:8px 10px;border-radius:6px;background:var(--panel);font-size:12.5px;color:var(--muted)}
-.legend div b{display:block;color:var(--ink);font-weight:500;font-size:13.5px}
-.legend div.cur{outline:2px solid var(--ink);color:var(--ink)}
+.legend div{padding:8px 10px;background:var(--panel);border:2px solid var(--line);font-size:12.5px;color:var(--muted)}
+.legend div b{display:block;color:var(--ink);font-family:var(--mono);font-size:13px;letter-spacing:-.02em;text-transform:uppercase}
+.legend div.cur{border-color:var(--accent);color:var(--ink)}.legend div.cur b{color:var(--accent)}
 .fig{position:relative;height:300px;margin:6px 0}.fig.s{height:170px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.6);white-space:nowrap;z-index:2}
-.tip b{font-weight:600}
-.drop{border:1.5px dashed var(--line);border-radius:8px;padding:22px;text-align:center;color:var(--muted)}
-.drop.over{border-color:var(--accent);color:var(--accent)}.drop.err{border-color:var(--flag)}
-.err-msg{color:var(--flag);font-size:14px;margin:8px 0 0}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:500}
-button.danger,.btn.danger{color:var(--flag);border-color:rgba(255,107,107,.45)}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:2px solid var(--line-strong);padding:6px 9px;font-family:var(--mono);font-size:12px;letter-spacing:-.02em;white-space:nowrap;z-index:2}
+.tip b{font-weight:700}
+.drop{border:2px dashed var(--line-strong);padding:24px;text-align:center;color:var(--muted)}
+.drop.over{border-color:var(--accent);color:var(--accent)}.drop.err{border-color:var(--flag-bg)}
+.err-msg{color:#fff;background:var(--flag-bg);font-size:14px;margin:8px 0 0;padding:6px 10px;display:inline-block}
+.note{border:2px solid var(--line);border-left:4px solid var(--flag-bg);padding:10px 14px;margin:0 0 16px;max-width:760px;font-size:14px}
 .note.info{border-left-color:var(--accent)}
-table.kv td:last-child,.flags li,.note,.lead,.hero,.err-msg,main h3{overflow-wrap:anywhere}.note.demo-cta{max-width:760px;margin:14px 0 4px}
-.stepnav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:36px 0 0;padding-top:18px;border-top:1px solid var(--line)}.stepnav .sp{flex:1}
-.running{color:var(--accent)}
-.status{position:fixed;right:16px;bottom:16px;max-width:min(620px,calc(100% - 32px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.6);padding:8px 10px 8px 16px;font-size:14px;display:flex;gap:12px;align-items:center;z-index:9}
-.status[hidden]{display:none}.status button{background:transparent;color:var(--ink);border-color:var(--line);min-height:32px;padding:4px 10px}
-.prog{flex:none;width:140px;height:4px;background:var(--line);border-radius:2px;overflow:hidden}.prog i{display:block;height:100%;background:var(--accent);width:0}
-.empty{background:var(--panel);border-radius:8px;padding:28px;text-align:center;color:var(--muted)}
-.stale{color:var(--flag);font-size:13px;font-weight:500}
-.note{border:1px solid var(--line);border-left:3px solid var(--flag);border-radius:6px;padding:10px 14px;margin:0 0 16px;max-width:760px;font-size:14px}
-.top a.btn.on{border-color:var(--ink)}
+table.kv td:last-child,.flags li,.note,.lead,.hero,.err-msg,main h3{overflow-wrap:anywhere}.note.demo-cta{max-width:760px;margin:16px 0 4px}
+.stepnav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:40px 0 0;padding-top:18px;border-top:2px solid var(--line)}.stepnav .sp{flex:1}
+.running{color:var(--accent);font-family:var(--mono);letter-spacing:-.02em;text-transform:uppercase}
+.status{position:fixed;right:16px;bottom:16px;max-width:min(620px,calc(100% - 32px));background:var(--panel);color:var(--ink);border:2px solid var(--line-strong);padding:8px 10px 8px 16px;font-size:14px;display:flex;gap:12px;align-items:center;z-index:9}
+.status[hidden]{display:none}.status button{min-height:32px;padding:3px 12px;font-size:12px}
+.prog{flex:none;width:140px;height:4px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--accent);width:0}
+.empty{background:var(--panel);border:2px solid var(--line);padding:28px;text-align:center;color:var(--muted)}
+.stale{display:inline-block;color:#fff;background:var(--flag-bg);font-family:var(--mono);font-size:12px;letter-spacing:-.02em;text-transform:uppercase;padding:2px 8px;font-weight:700}
+.top a.btn.on{border-color:var(--accent);color:var(--accent)}
 td.act{padding-left:14px;padding-right:0}td.act div{display:flex;flex-direction:column;gap:6px;align-items:stretch;white-space:nowrap}
-td.act button{min-height:30px;padding:3px 10px;font-size:13px;justify-content:center}
+td.act button{min-height:30px;padding:3px 12px;font-size:12px;justify-content:center}
 details.menu{position:relative}details.menu>summary{list-style:none;cursor:pointer}details.menu>summary::-webkit-details-marker{display:none}
-details.menu .pop{position:absolute;right:0;top:46px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;width:min(340px,90vw);box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:6}
+details.menu .pop{position:absolute;right:0;top:48px;background:var(--panel);border:2px solid var(--line-strong);padding:12px;width:min(340px,90vw);z-index:6}
 .pop .pi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
 .spark{width:150px;height:28px;color:var(--muted)}
 .spark .iv{stroke:var(--accent)}
-.kv td:first-child{color:var(--muted);width:230px;font-size:13px}
+.kv td:first-child{color:var(--muted);width:230px;font-family:var(--mono);font-size:12px;letter-spacing:-.02em;text-transform:uppercase}
 .kv td{vertical-align:top}
-.bar-in{height:8px;background:var(--panel);border-radius:4px;width:110px;display:inline-block;vertical-align:middle;margin-right:8px;overflow:hidden}.bar-in i{display:block;height:100%;background:var(--accent)}
+.bar-in{height:8px;background:var(--panel-2);width:110px;display:inline-block;vertical-align:middle;margin-right:8px;overflow:hidden}.bar-in i{display:block;height:100%;background:var(--accent)}
 a{color:var(--accent)}
-.lang{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.lang button{border:0;border-radius:0;background:transparent;color:var(--muted);min-height:38px;padding:6px 11px;font-size:13px;font-weight:500}
-.lang button+button{border-left:1px solid var(--line)}.lang button[aria-pressed=true]{background:var(--panel);color:var(--ink)}
-.doc{max-width:820px}.doc h3{margin-top:30px;scroll-margin-top:140px}.doc ul,.doc ol{padding-left:22px;margin:8px 0}.doc li{margin:6px 0}
-.doc code{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
-.toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 4px;font-size:14px}
-dl.gl{margin:0}.gl-item{padding:10px 0;border-bottom:1px solid var(--line)}.gl-item dt{font-weight:600}.gl-item dd{margin:3px 0 0;color:var(--muted)}
-@media(max-width:720px){.top{position:static}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .v{font-size:19px}.steps{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}.status{left:16px;right:16px}.bar{gap:8px}.bar .btn,.bar>button,.lang button{min-height:34px;padding:4px 10px;font-size:14px}.hero{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}.kv td:first-child{width:120px}}
+.lang{display:inline-flex;border:2px solid var(--line-strong);border-radius:999px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:transparent;color:var(--muted);min-height:38px;padding:6px 12px;font-size:12px}
+.lang button+button{border-left:2px solid var(--line-strong)}.lang button[aria-pressed=true]{background:var(--ink);color:var(--on-accent)}
+.doc{max-width:820px}.doc h3{margin-top:34px;scroll-margin-top:140px}.doc ul,.doc ol{padding-left:22px;margin:8px 0}.doc li{margin:6px 0}
+.doc code{font-family:var(--mono);background:var(--panel-2);border:1px solid var(--line);padding:0 5px;font-size:13px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 4px;font-family:var(--mono);font-size:13px;letter-spacing:-.02em;text-transform:uppercase}
+dl.gl{margin:0}.gl-item{padding:12px 0;border-bottom:1px solid var(--line)}.gl-item dt{font-weight:600}.gl-item dd{margin:3px 0 0;color:var(--muted)}
+
+/* ---------- Home (Kinetic Orange) ---------- */
+body.home{background:var(--accent);color:#000}
+body.home .top{display:none}
+body.home main{max-width:none;padding:0}
+body.home ::selection{background:#000;color:var(--accent)}
+.hm{color:#000;font-family:var(--sans);overflow-x:clip}
+.hm a{color:inherit}
+.hm-nav{position:sticky;top:14px;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:max-content;max-width:calc(100% - 28px);margin:14px auto 0;padding:6px 6px 6px 18px;background:#000;color:#fff;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hm-nav .logo{font-family:var(--display);text-transform:uppercase;letter-spacing:-.04em;font-size:15px;margin-right:6px;color:#fff;text-decoration:none}
+.hm-nav a.lk{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;color:#fff;text-decoration:none;padding:8px 10px;border-radius:999px}
+.hm-nav a.lk:hover{color:var(--accent)}
+.hm-nav .lang{border-color:#333}.hm-nav .lang button{color:#bbb}.hm-nav .lang button[aria-pressed=true]{background:var(--accent);color:#000}.hm-nav .lang button+button{border-left-color:#333}
+.hm-nav .go{background:var(--accent);color:#000;border-color:var(--accent);min-height:36px}
+.hm-nav .go:hover{background:#fff;border-color:#fff}
+.hm-hero{position:relative;padding:clamp(48px,9vh,110px) max(4vw,18px) 56px}
+.hm-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;border-top:2px solid #000;padding-top:10px}
+.hm-title{font-family:var(--display);text-transform:uppercase;letter-spacing:-.05em;line-height:.85;font-size:clamp(64px,15.5vw,250px);margin:18px 0 22px}
+.hm-title span{display:block}
+.hm-sub{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;border-top:2px solid #000;padding-top:18px}
+.hm-sub p{font-size:clamp(16px,1.6vw,20px);line-height:1.4;max-width:620px;margin:0}
+.hm-cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.hm .btn,.hm button{border-color:#000;color:#000;font-size:13px;min-height:48px;padding:10px 22px}
+.hm .btn.black,.hm button.black{background:#000;color:var(--accent)}
+.hm .btn.black:hover,.hm button.black:hover{background:#fff;color:#000;border-color:#fff}
+.hm .btn:hover,.hm button:hover{transform:translateX(4px)}
+.hm .btn.ghost:hover{background:#000;color:#fff}
+.hm-spin{position:absolute;right:max(4vw,18px);top:calc(clamp(48px,9vh,110px) + 70px);width:144px;height:144px;z-index:2;display:grid;place-items:center;background:#000;border-radius:50%;color:#fff;text-decoration:none}
+.hm-spin svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 12s linear infinite}
+.hm-spin text{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.12em;fill:#fff;text-transform:uppercase}
+.hm-spin b{font-size:22px;color:var(--accent);transition:transform .2s ease}.hm-spin:hover b{transform:translateY(4px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hm-band{background:#000;color:var(--accent);transform:rotate(-2.2deg) scale(1.04);margin:40px 0 30px;padding:16px 0;overflow:hidden;border-top:2px solid #000;border-bottom:2px solid #000}
+.hm-track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.hm-track span{font-family:var(--display);text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(28px,4.4vw,60px);white-space:nowrap;padding-right:.6em}
+.hm-track span i{font-style:normal;color:#fff;padding:0 .35em}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.hm-list{background:#000;color:#fff;padding:70px max(4vw,18px) 40px}
+.hm-list h2{color:#fff;font-size:clamp(36px,6vw,84px);margin:0 0 6px}
+.hm-list .hm-kicker{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+.hm-item{display:grid;grid-template-columns:80px minmax(0,1fr) 44px;gap:16px;align-items:center;padding:22px 8px;border-top:2px solid #262626;color:#fff;text-decoration:none;transition:background-color .2s ease,padding .2s ease}
+.hm-item:last-child{border-bottom:2px solid #262626}
+.hm-item .ix{font-family:var(--mono);font-weight:700;color:var(--accent);font-size:14px}
+.hm-item .tt{font-family:var(--display);text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(24px,3.4vw,46px);line-height:.95;transition:transform .2s ease}
+.hm-item .tg{display:block;font-family:var(--mono);font-size:12px;letter-spacing:-.02em;color:#9a9a9a;text-transform:uppercase;margin-top:8px}
+.hm-item .ar{font-family:var(--display);font-size:30px;color:var(--accent);opacity:0;transform:translateX(-10px);transition:opacity .2s ease,transform .2s ease}
+.hm-item:hover{background:rgba(255,255,255,.05)}.hm-item:hover .tt{transform:translateX(16px)}.hm-item:hover .ar{opacity:1;transform:none}
+.hm-end{padding:80px max(4vw,18px) 28px}
+.hm-end .big{font-family:var(--display);text-transform:uppercase;letter-spacing:-.05em;line-height:.85;font-size:clamp(56px,12vw,200px);margin:0 0 28px}
+.hm-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;border-top:2px solid #000;padding-top:12px;margin-top:56px}
+.hm-foot a{text-decoration:none}.hm-foot a:hover{text-decoration:underline}
+
+@media(max-width:720px){.kv td:first-child{width:120px}.top{position:static}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .v{font-size:20px}.steps{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}.status{left:16px;right:16px}.bar{gap:8px}.bar .btn,.bar>button,.lang button{min-height:36px;padding:4px 12px;font-size:12px}.hero{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hm-nav{padding-left:14px;gap:4px}.hm-nav a.lk{padding:6px 7px;font-size:11.5px}.hm-sub{grid-template-columns:1fr}.hm-cta{justify-content:flex-start}.hm-spin{display:none}.hm-nav a.lk{display:none}.hm-item{grid-template-columns:48px minmax(0,1fr);padding:18px 4px}.hm-item .ar{display:none}}
 @media(prefers-reduced-motion:no-preference){.prog i{transition:width .2s}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="bar">
-    <h1>Causal Impact</h1>
+    <h1><a href="#home">Causal Impact</a></h1>
     <span class="muted small" id="engv">Engine loading</span>
     <span class="sp"></span>
     <button type="button" id="demoBtn">Demo</button>
@@ -1000,7 +1065,7 @@ const STATUSES = ['Not reviewed', 'Intact', 'Doubtful', 'Exposed'];
 const ST_FR = { 'Not reviewed': 'Non revue', Intact: 'Intacte', Doubtful: 'Douteuse', Exposed: 'Exposée' };
 const stLabel = (s) => (LANG === 'fr' ? ST_FR[s] || s : s);
 const STEPS = [['data', 'Data', 'Données'], ['design', 'Design', 'Design'], ['covariates', 'Covariates', 'Covariables'], ['validation', 'Validation', 'Validation'], ['sheet', 'Test sheet', 'Fiche de test'], ['analysis', 'Analysis', 'Analyse'], ['sensitivity', 'Sensitivity', 'Sensibilité']];
-const PAGES = ['history', 'readme', 'glossary'];
+const PAGES = ['home', 'history', 'readme', 'glossary'];
 const DROP_FR = { 'missing values': 'valeurs manquantes', 'constant over the pre-period': 'constante sur la pré-période' };
 const dropReason = (r) => (LANG === 'fr' ? DROP_FR[r] || r : r);
 // Sensitivity variant labels come from the engine in English.
@@ -1279,7 +1344,7 @@ function call(task, p, onProgress) {
 worker = spawn(false);
 let ENGV = null, ENGERR = false;
 const engLabel = () => (ENGERR ? L('Engine unavailable', 'Moteur indisponible') : ENGV ? L(`Engine ${ENGV} · R CausalImpact defaults`, `Moteur ${ENGV} · réglages par défaut de R CausalImpact`) : L('Engine loading', 'Chargement du moteur'));
-call('version', {}).then((v) => { worker._alive = true; ENGV = v; $('#engv').textContent = engLabel(); }).catch(() => { ENGERR = true; $('#engv').textContent = engLabel(); });
+call('version', {}).then((v) => { worker._alive = true; ENGV = v; $('#engv').textContent = engLabel(); $$('[data-engv]').forEach((e) => { e.textContent = v; }); }).catch(() => { ENGERR = true; $('#engv').textContent = engLabel(); });
 async function job(label, task, p) {
   if (busy) { toast(L('Another computation is running.', 'Un autre calcul est en cours.')); return null; }
   busy = label; status(label, 0, true); refreshButtons(); markRunning(task);
@@ -1411,7 +1476,7 @@ function drawChart(el) {
   }
   (sp.marks || []).forEach((i) => { if (isNum(sp.markY[i])) g += `<circle cx="${f1(xs(i))}" cy="${f1(ys(sp.markY[i]))}" r="4" fill="none" stroke="${C.flag}" stroke-width="2"/>`; });
   (sp.vlines || []).forEach((i) => { if (i > 0 && i < n) { const x = (xs(i - 1) + xs(i)) / 2; g += `<line x1="${f1(x)}" x2="${f1(x)}" y1="${m.t}" y2="${H - m.b}" stroke="${C.ink}" stroke-dasharray="3 3" stroke-width="1"/>`; } });
-  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Inter, Arial, sans-serif"><rect width="${W}" height="${H}" fill="none"/>${g}<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="${C.muted}" visibility="hidden"/><rect class="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/></svg><div class="tip" hidden></div>`;
+  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Space Mono, ui-monospace, monospace"><rect width="${W}" height="${H}" fill="none"/>${g}<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="${C.muted}" visibility="hidden"/><rect class="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/></svg><div class="tip" hidden></div>`;
   const svg = el.firstChild, tip = el.lastChild, xh = svg.querySelector('.xh');
   const move = (ev) => {
     const r = svg.getBoundingClientRect(); const x = ev.clientX - r.left;
@@ -1480,7 +1545,7 @@ const flagList = (f) => `<ul class="flags">${f.map(([c, t]) => `<li class="${c}"
 // ======================================================================
 const view = $('#view');
 const frozen = () => !!S.sheet.frozen;
-function route() { const h = location.hash.slice(1); return PAGES.includes(h) || STEPS.some((s) => s[0] === h) ? h : 'data'; }
+function route() { const h = location.hash.slice(1); if (!h) return 'home'; return PAGES.includes(h) || STEPS.some((s) => s[0] === h) ? h : 'data'; }
 function stepStatus(k) {
   if (!S.data) return k === 'data' ? ['', 'Import'] : ['', ''];
   const p = periods();
@@ -1528,6 +1593,8 @@ function renderChrome() {
 function render() {
   renderChrome(); renderSteps(); renderPresets();
   const r = route();
+  document.body.classList.toggle('home', r === 'home');
+  if (r === 'home') { vHome(); return; }
   if (r === 'history') { vHistory(); return; }
   if (r === 'readme') { vReadme(); return; }
   if (r === 'glossary') { vGlossary(); return; }
@@ -1926,7 +1993,7 @@ function vAnalysis() {
   <div><div class="small muted" style="margin-bottom:4px">${L('Confidence grid (legend, not a verdict)', 'Grille de confiance (légende, pas un verdict)')}</div><div class="legend">${BANDS().map(([k, l, t]) => `<div class="${k === A.band ? 'cur' : ''}"><b>${l}</b>${t}</div>`).join('')}</div></div></div>
   <h3>${L('Observed, counterfactual, pointwise and cumulative effect', 'Observé, contrefactuel, effet ponctuel et cumulé')}</h3>
   <div class="fig" id="f1"></div><div class="fig s" id="f2"></div><div class="fig s" id="f3"></div>
-  <p class="small muted">${L('Light line: observed. Blue dashed: counterfactual prediction with its 95% interval. Dashed vertical line: intervention.', 'Trait clair : observé. Tirets bleus : contrefactuel prédit et son intervalle à 95 %. Pointillé vertical : intervention.')}</p>
+  <p class="small muted">${L('Light line: observed. Orange dashed: counterfactual prediction with its 95% interval. Dashed vertical line: intervention.', 'Trait clair : observé. Tirets orange : contrefactuel prédit et son intervalle à 95 %. Pointillé vertical : intervention.')}</p>
   <div class="row"><button type="button" id="aPng">${L('Charts (PNG)', 'Graphiques (PNG)')}</button><button type="button" id="aCsv">${L('CSV results', 'CSV des résultats')}</button><button type="button" id="aR">${L('R script', 'Script R')}</button><button type="button" id="aIn">${L('Input CSV for R', "CSV d'entrée pour R")}</button><button type="button" id="aRcopy">${L('Copy R script', 'Copier le script R')}</button><button type="button" id="aPpt">${L('Slides (PowerPoint)', 'Slides (PowerPoint)')}</button></div>
   <h3>${L('Summary', 'Synthèse')}</h3><div class="scroll"><table style="max-width:760px"><thead><tr><th></th><th class="n">${L('Average', 'Moyenne')}</th><th class="n">${L('Cumulative', 'Cumul')}</th></tr></thead><tbody>
   <tr><td>${L('Actual', 'Observé')}</td><td class="n">${num(av.actual, 1)}</td><td class="n">${num(cu.actual, 0)}</td></tr>
@@ -2067,7 +2134,7 @@ async function buildSlides(fonts = SLIDE_FONTS) {
   const sens = R.sens && R.sens.sig === snap.at + JSON.stringify(S.val.shift) ? R.sens.out : null;
   const pptx = new PptxGenJS(); pptx.layout = 'LAYOUT_WIDE'; pptx.title = `Causal Impact ${d.kpi}`;
   const IW = 13.333, IH = 7.5; const X = (v) => +((v * IW) / 100).toFixed(3), Y = (v) => +((v * IH) / 100).toFixed(3);
-  const C = { bg: '121417', ink: 'E8EAED', muted: '9AA1AA', line: '2C3137', panel: '1B1E22', accent: '7FB0E0', flag: 'FF6B6B', flagBg: '3A1D21', ok: '6FCF97' };
+  const C = { bg: '121417', ink: 'E8EAED', muted: '9AA1AA', line: '2C3137', panel: '1B1E22', accent: 'FF4D00', flag: 'FF5C74', flagBg: '3A1820', ok: '6FCF97' };
   const SH = pptx.ShapeType; const BODY = fonts.body; let num = 0;
   const box = (x, y, w, h) => ({ x: X(x), y: Y(y), w: X(w), h: Y(h) });
   const shape = (s, x, y, w, h, o = {}) => s.addShape(o.shape || SH.rect, { ...box(x, y, w, h), fill: o.fill ? { color: o.fill } : { type: 'none' }, line: o.line ? { color: o.line, width: o.lw || 0.75, ...(o.dash ? { dashType: o.dash } : {}) } : { type: 'none' }, ...(o.radius ? { rectRadius: o.radius } : {}) });
@@ -2091,7 +2158,7 @@ async function buildSlides(fonts = SLIDE_FONTS) {
   const drop = Object.fromEntries(A.covariatesDropped.map((c) => [c.name, c.reason]));
   const byInc = [...on].sort((a, b) => (inc[b] ?? -1) - (inc[a] ?? -1));
   const srcLine = L(`Source: ${S.data.source} · Causal Impact tool, engine ${A.engine} (R CausalImpact method) · sheet frozen on ${frD(snap.at.slice(0, 10))}`, `Source : ${S.data.source} · outil Causal Impact, moteur ${A.engine} (méthode R CausalImpact) · fiche figée le ${frD(snap.at.slice(0, 10))}`);
-  const theme = { bg: '#121417', grid: '#23272C', muted: '#9AA1AA', band: 'rgba(127,176,224,0.22)' };
+  const theme = { bg: '#121417', grid: '#23272C', muted: '#9AA1AA', band: 'rgba(255,77,0,0.24)' };
   const CAT_SHORT = { 'Regulatory & macro': L('Regulatory', 'Réglementaire') };
   const ST_C = { Exposed: C.flag, Doubtful: 'D4A72C', Intact: C.ok, 'Not reviewed': C.muted };
   const stTxt = (st) => (st === 'Not reviewed' ? L('not reviewed', 'non revue') : stLabel(st));
@@ -2155,7 +2222,7 @@ async function buildSlides(fonts = SLIDE_FONTS) {
       const imgH = ch - 10.5;
       if (imgH > 3) {
         const a = S.data.cols[name];
-        const img = canvasChart({ font: fonts.chart, w: 300, h: Math.max(40, Math.round((300 * (imgH * IH)) / ((cw - 2.4) * IW))), dates: ds.slice(p.i0, p.j1 + 1), layers: [{ y: a.slice(p.i0, p.j1 + 1), color: '#F2F3F5', w: 1.3 }], vlines: [{ i: p.j0 - p.i0, color: '#7FB0E0', w: 1.8 }], theme: { ...theme, bg: exp ? '#3A1D21' : '#1B1E22' }, labels: false });
+        const img = canvasChart({ font: fonts.chart, w: 300, h: Math.max(40, Math.round((300 * (imgH * IH)) / ((cw - 2.4) * IW))), dates: ds.slice(p.i0, p.j1 + 1), layers: [{ y: a.slice(p.i0, p.j1 + 1), color: '#F2F3F5', w: 1.3 }], vlines: [{ i: p.j0 - p.i0, color: '#FF4D00', w: 1.8 }], theme: { ...theme, bg: exp ? '#3A1D21' : '#1B1E22' }, labels: false });
         s.addImage({ data: img, ...box(x + 1.2, y + 4.8, cw - 2.4, imgH) });
       }
       const stc = ST_C[cv.status] || C.muted;
@@ -2163,7 +2230,7 @@ async function buildSlides(fonts = SLIDE_FONTS) {
       text(s, x + cw * 0.6, y + ch - 5.2, cw * 0.4 - 1.2, 3.6, drop[name] ? L('constant, dropped', 'constante, écartée') : `inclusion ${fr(inc[name], 2)}`, { size: 8, bold: (inc[name] || 0) >= 0.5, color: drop[name] ? C.muted : C.ink, align: 'right', valign: 'middle' });
     });
     const curves = gh / rows - 10.5 > 3;
-    text(s, 3.5, 85.5, 92, 5, L(`${curves ? `Series from ${frD(d.preStart)} to ${frD(d.postEnd)}, blue line at the intervention. ` : ''}Inclusion: share of model draws that use the covariate. H-A status: can the campaign move the series?${n0 > 30 ? ' 30 covariates shown, by decreasing inclusion.' : ''}`, `${curves ? `Courbes du ${frD(d.preStart)} au ${frD(d.postEnd)}, trait bleu à l'intervention. ` : ''}Inclusion : part des tirages du modèle qui utilisent la covariable. Statut H-A : la campagne peut-elle faire bouger la série ?${n0 > 30 ? ' 30 covariables affichées, par inclusion décroissante.' : ''}`), { size: 8.5, color: C.muted });
+    text(s, 3.5, 85.5, 92, 5, L(`${curves ? `Series from ${frD(d.preStart)} to ${frD(d.postEnd)}, orange line at the intervention. ` : ''}Inclusion: share of model draws that use the covariate. H-A status: can the campaign move the series?${n0 > 30 ? ' 30 covariates shown, by decreasing inclusion.' : ''}`, `${curves ? `Courbes du ${frD(d.preStart)} au ${frD(d.postEnd)}, trait orange à l'intervention. ` : ''}Inclusion : part des tirages du modèle qui utilisent la covariable. Statut H-A : la campagne peut-elle faire bouger la série ?${n0 > 30 ? ' 30 covariables affichées, par inclusion décroissante.' : ''}`), { size: 8.5, color: C.muted });
     source(s, srcLine);
   }
 
@@ -2204,11 +2271,11 @@ async function buildSlides(fonts = SLIDE_FONTS) {
     const readBand = sens ? sens.lowestBand : A.band;
     title(s, L(`${clip(d.kpi, 26)}: ${frP(av.relEffect)} [${frP(av.relEffectLower)} ; ${frP(av.relEffectUpper)}], confidence ${frP(sm.probCausal, 1, false)}`, `${clip(d.kpi, 26)} : ${frP(av.relEffect)} [${frP(av.relEffectLower)} ; ${frP(av.relEffectUpper)}], confiance ${frP(sm.probCausal, 1, false)}`), frP(av.relEffect), L(`Post-period ${frD(d.intervention)} to ${frD(d.postEnd)} (${p.nPost} days), counterfactual learnt on ${p.nPre} days`, `Post-période du ${frD(d.intervention)} au ${frD(d.postEnd)} (${p.nPost} jours), contrefactuel appris sur ${p.nPre} jours`));
     const ser = A.series; const dts = ser.map((x) => ds[x.index]); const iv = idx(d.intervention) - ser[0].index;
-    text(s, 3.5, 20, 50, 3, L('Observed (white) and predicted counterfactual (blue, 95% interval)', 'Observé (blanc) et contrefactuel prédit (bleu, intervalle à 95 %)'), { size: 9, color: C.muted });
-    s.addImage({ data: canvasChart({ font: fonts.chart, w: pxW(50), h: pxH(36), dates: dts, theme, layers: [{ lo: ser.map((x) => x.predLower), hi: ser.map((x) => x.predUpper) }, { y: ser.map((x) => x.pred), color: '#7FB0E0', dash: true, w: 1.8 }, { y: ser.map((x) => x.actual), color: '#F2F3F5', w: 1.6 }], vlines: [{ i: iv, color: '#F2F3F5', dash: true }] }), ...box(3.5, 23, 50, 36) });
+    text(s, 3.5, 20, 50, 3, L('Observed (white) and predicted counterfactual (orange, 95% interval)', 'Observé (blanc) et contrefactuel prédit (orange, intervalle à 95 %)'), { size: 9, color: C.muted });
+    s.addImage({ data: canvasChart({ font: fonts.chart, w: pxW(50), h: pxH(36), dates: dts, theme, layers: [{ lo: ser.map((x) => x.predLower), hi: ser.map((x) => x.predUpper) }, { y: ser.map((x) => x.pred), color: '#FF4D00', dash: true, w: 1.8 }, { y: ser.map((x) => x.actual), color: '#F2F3F5', w: 1.6 }], vlines: [{ i: iv, color: '#F2F3F5', dash: true }] }), ...box(3.5, 23, 50, 36) });
     text(s, 3.5, 61, 50, 3, L('Cumulative effect since the intervention (95% interval)', 'Effet cumulé depuis l’intervention (intervalle à 95 %)'), { size: 9, color: C.muted });
     const post = (k) => ser.map((x) => (x.period === 'post' ? x[k] : NaN));
-    s.addImage({ data: canvasChart({ font: fonts.chart, w: pxW(50), h: pxH(24), dates: dts, zero: true, theme, layers: [{ lo: post('cumEffectLower'), hi: post('cumEffectUpper') }, { y: post('cumEffect'), color: '#7FB0E0', w: 2 }], vlines: [{ i: iv, color: '#F2F3F5', dash: true }] }), ...box(3.5, 64, 50, 24) });
+    s.addImage({ data: canvasChart({ font: fonts.chart, w: pxW(50), h: pxH(24), dates: dts, zero: true, theme, layers: [{ lo: post('cumEffectLower'), hi: post('cumEffectUpper') }, { y: post('cumEffect'), color: '#FF4D00', w: 2 }], vlines: [{ i: iv, color: '#F2F3F5', dash: true }] }), ...box(3.5, 64, 50, 24) });
     text(s, 57, 20, 39.5, 3, L('Relative effect, post-period average', 'Effet relatif, moyenne de la post-période'), { size: 10, color: C.muted });
     text(s, 57, 23.5, 39.5, 10, frP(av.relEffect), { size: 54, bold: true, font: fonts.title, valign: 'middle' });
     text(s, 57, 34, 39.5, 3.5, L(`95% interval [${frP(av.relEffectLower)} ; ${frP(av.relEffectUpper)}] · confidence ${frP(sm.probCausal, 1, false)}`, `Intervalle à 95 % [${frP(av.relEffectLower)} ; ${frP(av.relEffectUpper)}] · confiance ${frP(sm.probCausal, 1, false)}`), { size: 11 });
@@ -2567,6 +2634,55 @@ const GLOSSARY = [
   ['proto', ['Tracking prerequisites', 'Conditions on measurement to check before the test: stable conversion definitions, gap between media and CRM figures, tags unchanged over the period.'], ['Prérequis tracking', 'Conditions de mesure à vérifier avant le test : définitions de conversion stables, écart entre chiffres média et CRM, tags inchangés sur la période.']],
   ['proto', ['Stale', 'A result computed on older settings. Run it again before reading it.'], ['À relancer', 'Un résultat calculé sur des réglages antérieurs. Relancez-le avant de le lire.']],
 ];
+// ---------- Home page (Kinetic Orange)
+function vHome() {
+  const steps = [
+    ['data', L('CSV, Excel or paste · quality check', 'CSV, Excel ou copier-coller · contrôle qualité')],
+    ['design', L('Pre-period, intervention, framing', 'Pré-période, intervention, cadrage')],
+    ['covariates', L('H-A status, post / pre ratio', 'Statut H-A, ratio post / pré')],
+    ['validation', L('Hold-out, placebos, MDE', 'Hold-out, placebos, MDE')],
+    ['sheet', L('Go / No-go, time-stamped freeze', 'Go / No-go, gel horodaté')],
+    ['analysis', L('Effect, interval, confidence, exports', 'Effet, intervalle, confiance, exports')],
+    ['sensitivity', L('Prior, seasonality, one covariate removed', 'Prior, saisonnalité, une covariable retirée')],
+  ];
+  const words = L(['Pre-period', 'Counterfactual', 'Covariates', 'Hold-out', 'Placebos', 'MDE', 'Frozen test sheet', 'Sensitivity'], ['Pré-période', 'Contrefactuel', 'Covariables', 'Hold-out', 'Placebos', 'MDE', 'Fiche figée', 'Sensibilité']);
+  const band = words.map((w) => `${esc(w)}<i>•</i>`).join('');
+  const ring = (L('The 7 steps', 'Les 7 étapes') + ' • ').repeat(3);
+  view.innerHTML = `<div class="hm">
+  <nav class="hm-nav" aria-label="${esc(L('Main', 'Principal'))}">
+    <a class="logo" href="#home">Causal Impact</a>
+    <a class="lk" href="#data">${L('Tool', 'Outil')}</a><a class="lk" href="#readme">${L('Read me', "Mode d'emploi")}</a><a class="lk" href="#glossary">${L('Glossary', 'Lexique')}</a><a class="lk" href="#history">${L('History', 'Historique')}</a>
+    <div class="lang" role="group" aria-label="Language / Langue"><button type="button" data-hl="en" aria-pressed="${LANG === 'en'}">EN</button><button type="button" data-hl="fr" aria-pressed="${LANG === 'fr'}">FR</button></div>
+    <button type="button" class="go" data-demo>${L('Demo', 'Démo')}</button>
+  </nav>
+  <section class="hm-hero">
+    <div class="hm-meta"><span>${L('Engine', 'Moteur')} <span data-engv>${esc(ENGV || '')}</span> · ${L('R CausalImpact method', 'Méthode R CausalImpact')}</span><span>${L('Runs in your browser · no data sent', '100 % dans le navigateur · aucune donnée envoyée')}</span></div>
+    <h2 class="hm-title"><span>Causal</span><span>Impact</span></h2>
+    <div class="hm-sub">
+      <p>${L('Measure the real effect of a campaign on a daily KPI: a Bayesian counterfactual, placebos, and a test sheet frozen before you read the result.', "Mesurez l'effet réel d'une campagne sur un KPI journalier : un contrefactuel bayésien, des placebos, et une fiche de test figée avant de lire le résultat.")}</p>
+      <div class="hm-cta"><button type="button" class="black" data-demo>${L('Try the demo', 'Lancer la démo')}</button><a class="btn ghost" href="#data">${L('Import my data', 'Importer mes données')}</a></div>
+    </div>
+    <a class="hm-spin" href="#home" data-jump="hm-steps" aria-label="${esc(L('Go to the 7 steps', 'Aller aux 7 étapes'))}">
+      <svg viewBox="0 0 144 144" aria-hidden="true"><defs><path id="hmRing" d="M72,72 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs><text><textPath href="#hmRing">${esc(ring)}</textPath></text></svg>
+      <b aria-hidden="true">↓</b>
+    </a>
+  </section>
+  <div class="hm-band" aria-hidden="true"><div class="hm-track"><span>${band}</span><span>${band}</span></div></div>
+  <section class="hm-list" id="hm-steps">
+    <div class="hm-kicker">${L('The protocol', 'Le protocole')}</div>
+    <h2>${L('7 steps', '7 étapes')}</h2>
+    ${steps.map(([k, tag], i) => `<a class="hm-item" href="#${k}"><span class="ix">0${i + 1}</span><span><span class="tt">${esc(L(STEPS[i][1], STEPS[i][2]))}</span><span class="tg">${esc(tag)}</span></span><span class="ar" aria-hidden="true">→</span></a>`).join('')}
+  </section>
+  <section class="hm-end">
+    <p class="big">${L('Ready?<br>Try the demo.', 'Prêt ?<br>Lancez la démo.')}</p>
+    <div class="row"><button type="button" class="black" data-demo>${L('Try the demo', 'Lancer la démo')}</button><a class="btn ghost" href="#readme">${L('Read me', "Mode d'emploi")}</a></div>
+    <div class="hm-foot"><span>Causal Impact · ${L('engine', 'moteur')} <span data-engv>${esc(ENGV || '')}</span></span><span><a href="#readme">${L('Read me', "Mode d'emploi")}</a> · <a href="#glossary">${L('Glossary', 'Lexique')}</a> · <a href="#history">${L('History', 'Historique')}</a> · <a href="classic/">${L('Previous design', 'Ancien design')}</a></span></div>
+  </section>
+</div>`;
+  $$('[data-demo]').forEach((b) => b.addEventListener('click', (e) => askDemo(e.currentTarget)));
+  $$('[data-hl]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.hl)));
+  bindJumps();
+}
 function bindJumps() { $$('[data-jump]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const t = document.getElementById(a.dataset.jump); if (t) t.scrollIntoView({ block: 'start' }); })); }
 function vReadme() { view.innerHTML = `<div class="doc">${README[LANG]}</div>`; bindJumps(); }
 function vGlossary() {
