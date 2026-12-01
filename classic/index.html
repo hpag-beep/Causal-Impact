@@ -1549,6 +1549,9 @@ function enterView() { view.classList.remove('enter'); void view.offsetWidth; vi
 function setLang(l) { if (l === LANG || (l !== 'en' && l !== 'fr')) return; LANG = l; try { localStorage.setItem(LKEY, l); } catch (e) { /* storage unavailable */ } render(); }
 $$('#langSw button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
 $('#demoBtn').addEventListener('click', (e) => askDemo(e.currentTarget));
+// Presets menu: any click outside it, or Escape, closes it (composedPath survives re-rendered content)
+document.addEventListener('click', (e) => { const m = $('#presetMenu'); if (m && m.open && !e.composedPath().includes(m)) m.open = false; });
+document.addEventListener('keydown', (e) => { const m = $('#presetMenu'); if (e.key === 'Escape' && m && m.open) { m.open = false; $('#presetSum').focus(); } });
 const lockNote = () => (frozen() ? `<div class="note info">${L('The test sheet is frozen, so these settings are locked.', 'La fiche de test est figée : ces réglages sont verrouillés.')} <a href="#sheet">${L('Amend the test sheet', 'Amender la fiche')}</a></div>` : '');
 
 // ---------------- 1. Data
