@@ -162,7 +162,7 @@ Palette propre : fond `#121417`, panneau `#1B1E22`, texte `#E8EAED`, secondaire 
 * Pas d'orange pour une alerte, pas de rouge pour orner.
 * Pas de titre en minuscules ni en police sans empattement standard.
 * Pas d'angle arrondi hors pilules et cercle.
-* Pas de dégradé, d'effet verre, de pastel ; pas d'ombre hors menu flottant de l'accueil.
+* Pas de dégradé, d'effet verre, de pastel ; pas d'ombre hors menu flottant de l'accueil et bulle de définition.
 * Pas d'emoji ni d'icône décorative.
 * Pas de bibliothèque ajoutée : tout tient dans `index.html` (seule exception, PptxGenJS chargée à la demande pour les slides).
 * Pas de verdict automatique : l'outil affiche, l'analyste conclut.
