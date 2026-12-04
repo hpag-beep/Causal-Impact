@@ -1,6 +1,6 @@
 # DESIGN.md · Outil Causal Impact (version publique, style Kinetic Orange)
 
-Règles visuelles et d'interface de `index.html` depuis le 01/12/2026. Toute évolution les suit ; un besoin nouveau (une couleur, un espacement, un composant) s'ajoute ici une fois, puis s'utilise par son nom. Le moteur `ci-engine.js` n'est pas concerné.
+Règles visuelles et d'interface de `index.html` depuis le 01/12/2026 (mise en page de l'outil revue le 04/12/2026 : barre latérale, bandeau de contexte, colonne de contrôles, tableau de bord d'analyse, définitions « ? »). Toute évolution les suit ; un besoin nouveau (une couleur, un espacement, un composant) s'ajoute ici une fois, puis s'utilise par son nom. Le moteur `ci-engine.js` n'est pas concerné.
 
 Source du style : prompt « Kinetic Orange Style » de la bibliothèque Superdesign, adapté à un outil d'analyse. Version précédente (bleu sur noir) conservée : branche `design-bleu-sombre` et page `classic/` (avec son propre `classic/DESIGN.md`).
 
@@ -67,13 +67,13 @@ Jamais de police sans empattement standard pour un titre.
 
 ## 4. Formes, espacements, grilles
 * **Angles droits partout.** Seules exceptions : boutons, menu de l'accueil, sélecteur de langue et puces, en forme de pilule (rayon 999 px), et la pastille tournante (cercle).
-* **Bordures de 2 px** pour les éléments structurants (boutons, champs, tuiles, légendes, notes, sections, en-tête, notifications, menus). 1 px pour les lignes de tableau et les sélecteurs en tableau. En-tête de tableau souligné de 2 px.
-* **Ombres** : uniquement sous le menu flottant de l'accueil.
-* **Largeur de contenu** de l'outil : 1 240 px ; textes d'introduction et notes : 760 px ; Mode d'emploi et Lexique : 820 px. L'accueil est pleine largeur.
-* **Marges latérales** : `max(3vw, 16px)` dans l'outil, `max(4vw, 18px)` sur l'accueil.
+* **Bordures de 2 px** pour les éléments structurants (boutons, champs, tuiles, légendes, notes, sections, barre latérale, bandeau de contexte, panneaux, notifications, menus). 1 px pour les lignes de tableau et les sélecteurs en tableau. En-tête de tableau souligné de 2 px.
+* **Ombres** : uniquement sous le menu flottant de l'accueil et sous la bulle de définition « ? ».
+* **Grille de l'outil** : barre latérale de 252 px, zone de travail, colonne de contrôles de 300 px (Données, Design, Covariables, Validation uniquement). Contenu limité à 1 180 px ; textes d'introduction et notes : 760 px ; Mode d'emploi et Lexique : 820 px. L'accueil est pleine largeur.
+* **Marges latérales** : `max(2.5vw, 18px)` dans la zone de travail, `max(3vw, 16px)` sur mobile, `max(4vw, 18px)` sur l'accueil.
 * **Grille de formulaire** : colonnes de 230 px minimum, écarts 14 × 18 px, champs alignés en bas.
 * **Tuiles** : colonnes de 170 px minimum ; 2 colonnes sous 720 px.
-* **Hauteur minimale des contrôles** : 42 px (38 px dans l'en-tête, 48 px sur l'accueil). Exceptions en tableau : boutons 30 px, sélecteurs 36 px.
+* **Hauteur minimale des contrôles** : 42 px (38 px dans la barre latérale, 40 px dans le bandeau de contexte, 48 px sur l'accueil). Exceptions en tableau : boutons 30 px, sélecteurs 36 px.
 
 ## 5. Page d'accueil (`#home`, adresse sans `#`)
 Cinq sections, dans l'ordre :
@@ -86,9 +86,13 @@ Cinq sections, dans l'ordre :
 Sélection de texte sur l'accueil : fond noir, texte orange. Dans l'outil : fond orange, texte noir.
 
 ## 6. Composants de l'outil
-* **En-tête** : nom de l'outil (Archivo Black, lien vers l'accueil), version du moteur (Space Mono), boutons Démo, Mode d'emploi, Lexique, Réglages, Historique, Nouveau test, sélecteur EN | FR. Bouton de la page ouverte : bordure et texte orange.
-* **Stepper** : Space Mono ; nom en majuscules 13 px gras, état 12 px dessous (vert = fait, rose = à régler ou « À relancer », gris = à faire) ; étape active en orange, soulignement orange de 3 px qui glisse.
-* **Boutons** : pilules, bordure 2 px `--line-strong`, Space Mono gras en majuscules, 13 px (12 px dans l'en-tête). Survol : bordure blanche ; appui : descend de 1 px.
+* **Barre latérale** (gauche, collante, hauteur d'écran) : nom de l'outil (Archivo Black, lien vers l'accueil), version du moteur ; « Avancement n / 7 » et barre orange de 4 px (étapes faites) ; les 7 étapes en liste verticale ; en bas, outils sur 2 colonnes (Nouveau test, Démo, Historique, Réglages, Mode d'emploi, Lexique) puis sélecteur EN | FR. Bouton de la page ouverte : bordure et texte orange. Le menu Réglages s'ouvre à droite de la barre.
+* **Stepper** : numéro « 01 » à « 07 » en Archivo Black (gris `--line-strong`, orange pour l'étape active) ; nom en Space Mono majuscules 13 px gras, état 12 px dessous (vert = fait, rose = à régler ou « À relancer », gris = à faire) ; marqueur orange vertical de 3 px qui glisse d'une étape à l'autre.
+* **Bandeau de contexte** (haut de la zone de travail, collant, dès qu'un jeu de données est chargé) : KPI, pré-période et post-période (dates et nombre de jours), nombre de covariables, état de la fiche (Brouillon / Figée, · Démo) en Space Mono ; à droite, **l'action principale de l'étape**, seul bouton orange de l'écran : « Suivant : … » (Données, Design, Covariables, et toute étape déjà faite), « Lancer hold-out et placebos », « Figer et lancer l'analyse », « Lancer l'analyse », « Lancer la sensibilité », puis « Slides (PowerPoint) ». Les boutons primaires de la page repassent en secondaire.
+* **Numéro d'étape** : « 02 / 07 » en Space Mono orange 12 px au-dessus du titre de chaque étape.
+* **Colonne de contrôles** (droite, collante sous le bandeau) : titre « Contrôles du protocole », puces « n OK » (verte) et « n alerte(s) » (blanc sur rouge s'il y en a), liste des contrôles en direct. Absente des étapes Fiche, Analyse et Sensibilité (la fiche garde ses contrôles figés ; les résultats prennent toute la largeur).
+* **Définition « ? »** : rond de 17 px, bordure 1,5 px `--line-strong`, « ? » Space Mono gras 10,5 px, posé après le libellé d'une notion du Lexique (champs, cases, en-têtes de tableau, tuiles, titres de section, libellés de tableau). Une seule fois par notion et par écran. Au clic : bulle `--panel` bordée d'orange (2 px), terme en Archivo Black, définition du Lexique dans la langue du site, lien « Voir dans le lexique → » qui ouvre le Lexique sur ce terme (surligné d'un bord orange). Se ferme au clic ailleurs, sur Échap ou en changeant d'écran.
+* **Boutons** : pilules, bordure 2 px `--line-strong`, Space Mono gras en majuscules, 13 px (11,5 px dans la barre latérale). Survol : bordure blanche ; appui : descend de 1 px.
   * **Primaire** (`.primary`) : fond orange, texte noir ; survol : fond blanc. **Un seul par écran**, pour l'action qui fait avancer.
   * **Destructif** (`.danger`) : texte et bordure roses ; toujours confirmé par un second clic.
   * **Désactivé** : opacité 40 %.
@@ -99,7 +103,7 @@ Sélection de texte sur l'accueil : fond noir, texte orange. Dans l'outil : fond
 * **Note** : bordure 2 px, bord gauche de 4 px ; rouge pour un avertissement, orange (`.info`) pour une information (mode démo, écran verrouillé, première visite). Une note propose toujours la suite.
 * **Liste de contrôles** : carré de couleur devant chaque ligne (vert passé, rouge alerte avec texte blanc, gris information).
 * **Tableaux** : filets horizontaux ; en-têtes Space Mono majuscules ; nombres à droite en Space Mono 13 px ; libellés des tableaux libellé / valeur en Space Mono majuscules.
-* **Résultat principal** : Archivo Black orange géant ; légende de la grille en 4 cases, case courante bordée d'orange.
+* **Tableau de bord d'analyse** : 4 tuiles en tête (Effet relatif, grande tuile bordée d'orange avec le chiffre orange `clamp(44px, 5vw, 68px)` ; Intervalle à 95 % avec la phrase de seuil ; Confiance avec son niveau de grille ; Effet cumulé avec son intervalle) ; grille de confiance en 4 cases (case courante bordée d'orange) ; graphique principal dans un panneau à bordure 2 px ; effets ponctuel et cumulé côte à côte ; exports regroupés en une barre (Graphiques, Résultats, R, Présentation) ; Synthèse et Covariables côte à côte ; Détails du modèle.
 * **Notification** : en bas à droite, fond `--panel`, bordure 2 px, angles droits.
 * **Zone de dépôt** : tirets de 2 px ; orange au survol d'un fichier ; rouge en cas d'erreur, message en badge blanc sur rouge juste dessous.
 * **« À relancer »** : badge blanc sur rouge en Space Mono.
@@ -117,7 +121,9 @@ Sélection de texte sur l'accueil : fond noir, texte orange. Dans l'outil : fond
 | Pastille de l'accueil | rotation continue | 12 s par tour |
 | Lignes d'étapes de l'accueil | nom décalé de 16 px, flèche qui apparaît | 0,2 s |
 | Boutons de l'accueil | décalage de 4 px vers la droite au survol | 0,12 s |
-| Soulignement du stepper | glisse vers l'étape active | 0,32 s |
+| Marqueur du stepper | glisse vers l'étape active (vertical ; horizontal sous 900 px) | 0,32 s |
+| Barre d'avancement | s'allonge | 0,32 s |
+| Bulle de définition « ? » | fondu d'ouverture | 0,16 s |
 | Changement d'écran | fondu + montée de 8 px | 0,26 s |
 | Notification | entrée en glissant / sortie en fondu | 0,22 s / 0,18 s |
 | Menu Réglages | fondu d'ouverture | 0,16 s |
@@ -140,11 +146,14 @@ Vide (explication et lien qui débloque), calcul (« Calcul en cours… » en or
 ## 11. Accessibilité
 * Focus : bordure orange sur les champs ; contour orange de 2 px décalé de 3 px sur boutons et liens.
 * Étape active en `aria-current="step"` ; sélecteurs de langue en `aria-pressed` ; erreurs d'import en `role="alert"`.
+* Boutons « ? » : vrais boutons au clavier, libellé « Définition : terme », `aria-expanded` ; la bulle est un `role="dialog"` ; Échap la ferme et rend le focus au « ? ». Un « ? » dans un libellé de case ne coche pas la case.
 * Bandeau et pastille de l'accueil masqués aux lecteurs d'écran (`aria-hidden`), la pastille a un libellé « Aller aux 7 étapes ».
 * Textes longs coupés proprement, jamais de défilement horizontal de la page ; noms de colonnes importés toujours échappés.
 
 ## 12. Responsive
-Un seul point de rupture : 720 px. En dessous : en-tête de l'outil non collant, boutons compacts, tuiles sur 2 colonnes, stepper défilant avec dégradé et étape active centrée, notification pleine largeur ; accueil avec menu réduit, pastille masquée, boutons empilés, lignes d'étapes sans flèche.
+* **Sous 1 280 px** : la colonne de contrôles passe sous le contenu ; tuiles de l'analyse sur 2 colonnes (la grande en pleine largeur).
+* **Sous 900 px** : la barre latérale devient un bloc en tête (nom, outils en ligne, avancement, stepper horizontal défilant avec dégradé, étape active centrée, marqueur horizontal) ; le bandeau de contexte n'est plus collant et ne garde que KPI, état de la fiche et action principale.
+* **Sous 720 px** : boutons compacts, tuiles sur 2 colonnes, notification pleine largeur ; accueil avec menu réduit, pastille masquée, boutons empilés, lignes d'étapes sans flèche.
 
 ## 13. Slides PowerPoint
 Palette propre : fond `#121417`, panneau `#1B1E22`, texte `#E8EAED`, secondaire `#9AA1AA`, filets `#2C3137`, **accent orange `#FF4D00`** (contrefactuel, bande, mise en valeur des titres), alerte `#FF5C74` sur fond `#3A1820`, contrôle passé `#6FCF97`. Polices Baikal Condensed (titres) et Calibri (texte), inchangées. Textes longs coupés avec « … », graphique de toutes les covariables limité aux 10 plus incluses.

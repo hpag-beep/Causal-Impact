@@ -28,11 +28,6 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 h1{font-size:20px}h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}h3{font-size:17px;margin:26px 0 10px}
 p{margin:6px 0}.muted{color:var(--muted)}.small{font-size:13px}
 .mono{font-family:var(--mono);letter-spacing:-.02em}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
-.bar{display:flex;align-items:center;gap:12px;padding:10px max(3vw,16px);flex-wrap:wrap}
-.bar .sp{flex:1}
-.bar .btn,.bar>button{min-height:38px;padding:5px 14px;font-size:12px}
-.bar h1 a{color:var(--ink);text-decoration:none}.bar h1 a:hover{color:var(--accent)}
 #engv{font-family:var(--mono);font-size:12px;letter-spacing:-.02em;text-transform:uppercase}
 .steps{display:flex;gap:2px;overflow-x:auto;padding:0 max(3vw,16px);position:relative}
 .steps a{flex:none;display:flex;flex-direction:column;padding:9px 14px 10px;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;font-family:var(--mono);letter-spacing:-.02em}
@@ -114,7 +109,6 @@ table.kv td:last-child,.flags li,.note,.lead,.hero,.err-msg,main h3{overflow-wra
 .prog{flex:none;width:140px;height:4px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--accent);width:0}
 .empty{background:var(--panel);border:2px solid var(--line);padding:28px;text-align:center;color:var(--muted)}
 .stale{display:inline-block;color:#fff;background:var(--flag-bg);font-family:var(--mono);font-size:12px;letter-spacing:-.02em;text-transform:uppercase;padding:2px 8px;font-weight:700}
-.top a.btn.on{border-color:var(--accent);color:var(--accent)}
 td.act{padding-left:14px;padding-right:0}td.act div{display:flex;flex-direction:column;gap:6px;align-items:stretch;white-space:nowrap}
 td.act button{min-height:30px;padding:3px 12px;font-size:12px;justify-content:center}
 details.menu{position:relative}details.menu>summary{list-style:none;cursor:pointer}details.menu>summary::-webkit-details-marker{display:none}
@@ -136,7 +130,6 @@ dl.gl{margin:0}.gl-item{padding:12px 0;border-bottom:1px solid var(--line)}.gl-i
 
 /* ---------- Home (Kinetic Orange) ---------- */
 body.home{background:var(--accent);color:#000}
-body.home .top{display:none}
 body.home main{max-width:none;padding:0}
 body.home ::selection{background:#000;color:var(--accent)}
 .hm{color:#000;font-family:var(--sans);overflow-x:clip}
@@ -185,29 +178,114 @@ body.home ::selection{background:#000;color:var(--accent)}
 .hm-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;border-top:2px solid #000;padding-top:12px;margin-top:56px}
 .hm-foot a{text-decoration:none}.hm-foot a:hover{text-decoration:underline}
 
-@media(max-width:720px){.kv td:first-child{width:120px}.top{position:static}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .v{font-size:20px}.steps{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}.status{left:16px;right:16px}.bar{gap:8px}.bar .btn,.bar>button,.lang button{min-height:36px;padding:4px 12px;font-size:12px}.hero{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:720px){.kv td:first-child{width:120px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .v{font-size:20px}.steps{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}.status{left:16px;right:16px}.lang button{min-height:36px;padding:4px 12px;font-size:12px}.hero{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}
 .hm-nav{padding-left:14px;gap:4px}.hm-nav a.lk{padding:6px 7px;font-size:11.5px}.hm-sub{grid-template-columns:1fr}.hm-cta{justify-content:flex-start}.hm-spin{display:none}.hm-nav a.lk{display:none}.hm-item{grid-template-columns:48px minmax(0,1fr);padding:18px 4px}.hm-item .ar{display:none}}
+/* ---------- App shell: left sidebar, context bar, live checks column ---------- */
+.app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:20px 14px 16px;border-right:2px solid var(--line);background:var(--bg);z-index:5}
+.side-top{padding:0 6px}
+.side-top h1{font-size:24px;line-height:.9}.side-top h1 a{color:var(--ink);text-decoration:none}.side-top h1 a:hover{color:var(--accent)}
+.side-top #engv{display:block;margin-top:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:-.02em;text-transform:uppercase;color:var(--muted)}
+.side-prog{padding:0 6px;font-family:var(--mono);font-size:12px;letter-spacing:-.02em;text-transform:uppercase;color:var(--muted)}
+.side-prog b{color:var(--ink)}.side-prog .pbar{height:4px;background:var(--line);margin-top:6px;overflow:hidden}.side-prog .pbar i{display:block;height:100%;background:var(--accent);transition:width .32s cubic-bezier(.2,.7,.2,1)}
+.side .steps{flex-direction:column;gap:0;padding:0;overflow:visible;mask-image:none;-webkit-mask-image:none}
+.side .steps a{flex-direction:row;align-items:flex-start;gap:12px;padding:10px 10px 10px 14px;border-bottom:0;font-family:var(--sans)}
+.side .steps a:hover{background:var(--panel)}
+.side .steps .sn{font-family:var(--display);font-size:20px;line-height:1;color:var(--line-strong);min-width:30px;transition:color .2s ease}
+.side .steps a.on .sn{color:var(--accent)}
+.side .steps .sx{display:flex;flex-direction:column;gap:2px;font-family:var(--mono);letter-spacing:-.02em}
+.side .steps .sx b{font-size:13px;text-transform:uppercase}
+.side .steps .ind{left:0;top:0;bottom:auto;width:3px;height:0;transition:transform .32s cubic-bezier(.2,.7,.2,1),height .32s cubic-bezier(.2,.7,.2,1),opacity .2s ease}
+.side-tools{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.side-tools>.btn,.side-tools>button,.side-tools summary.btn{width:100%;justify-content:center;text-align:center;min-height:38px;padding:4px 8px;font-size:11.5px;line-height:1.1}
+.side-tools .lang{grid-column:1/-1;justify-self:start;margin-top:4px}
+.side-tools details.menu .pop{position:fixed;right:auto;top:auto}
+.side a.btn.on{border-color:var(--accent);color:var(--accent)}
+.work{min-width:0}
+.ctx{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding:10px max(2.5vw,18px);background:var(--bg);border-bottom:2px solid var(--line)}
+.ctx .ci{display:flex;flex-direction:column;gap:1px;font-family:var(--mono);font-size:11.5px;letter-spacing:-.02em;text-transform:uppercase;color:var(--muted)}
+.ctx .ci b{font-size:13px;color:var(--ink);font-weight:700;text-transform:none;white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+.ctx .sp{flex:1}
+.ctx button.primary{min-height:40px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+.cols.nochecks{grid-template-columns:minmax(0,1fr)}
+.cols>main{max-width:1180px;width:100%;margin:0;padding:26px max(2.5vw,18px) 80px}
+.checks{position:sticky;top:var(--ctxh,0px);max-height:calc(100vh - var(--ctxh,0px));overflow-y:auto;border-left:2px solid var(--line);padding:22px 18px 30px}
+.checks h3{margin:0 0 8px}.checks .ck-c{margin-bottom:8px}.checks .flags li{font-size:13.5px}
+.h2n{display:block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:-.02em;color:var(--accent);margin-bottom:10px}
+body.home .app{display:block}body.home .side,body.home .ctx,body.home .checks{display:none!important}body.home .cols{display:block}body.home .cols>main{max-width:none;padding:0}
+/* Definition buttons next to glossary notions */
+.q{display:inline-grid;place-items:center;width:17px;height:17px;min-height:0;padding:0;margin-left:5px;border:1.5px solid var(--line-strong);border-radius:50%;background:transparent;color:var(--muted);font:700 10.5px/1 var(--mono);vertical-align:2px;cursor:help;text-transform:none;letter-spacing:0}
+.q:hover,.q[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
+.qpop{position:absolute;z-index:20;background:var(--panel);border:2px solid var(--accent);box-shadow:0 14px 34px rgba(0,0,0,.65);padding:12px 14px;font-size:13.5px;line-height:1.45;animation:popIn .16s ease both}
+.qpop b{display:block;font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:-.03em;font-size:15px;margin-bottom:6px}
+.qpop p{margin:0 0 8px;color:var(--ink)}.qpop a{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:-.02em}
+/* Analysis dashboard */
+.dash{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 10px}
+.dash .tile{display:flex;flex-direction:column;justify-content:space-between;min-height:118px}
+.dash .tile .v{white-space:normal;font-size:clamp(19px,1.8vw,24px);line-height:1.05;margin-top:8px}
+.dash .tile.big{border-color:var(--accent)}.dash .tile.big .v{font-size:clamp(44px,5vw,68px);line-height:.9;color:var(--accent)}
+.dash .tile .s{font-family:var(--mono);font-size:12px;letter-spacing:-.02em;color:var(--muted);margin-top:8px}
+.grid-legend{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin:0 0 14px}
+.grid-legend .k{font-family:var(--mono);font-size:12px;letter-spacing:-.02em;text-transform:uppercase;color:var(--muted)}
+.panel{border:2px solid var(--line);padding:12px 16px 10px;margin:12px 0}
+.panel h3{margin:2px 0 6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 18px}
+.two>div>h3:first-child{margin-top:22px}
+.exports{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;border:2px solid var(--line);padding:12px 16px;margin:12px 0}
+.exports .xg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.exports .xl{font-family:var(--mono);font-size:12px;letter-spacing:-.02em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.exports h3{margin:0;width:100%}
+@media(max-width:1279px){.cols{grid-template-columns:minmax(0,1fr)}.checks{position:static;max-height:none;border-left:0;border-top:2px solid var(--line);margin:0 max(2.5vw,18px);padding:20px 0 40px}.dash{grid-template-columns:repeat(2,minmax(0,1fr))}.dash .tile.big{grid-column:1/-1}}
+@media(max-width:899px){
+.app{display:block}
+.side{position:static;height:auto;overflow:visible;border-right:0;border-bottom:2px solid var(--line);padding:14px 0 0;gap:10px}
+.side-top,.side-prog{padding:0 max(3vw,16px)}.side-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.side-top #engv{margin-top:0}
+.side .steps{flex-direction:row;overflow-x:auto;padding:0 max(3vw,16px);-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+.side .steps a{flex-direction:column;gap:2px;padding:8px 12px 10px}.side .steps .sn{font-size:16px}
+.side .steps .ind{top:auto;bottom:0;height:3px;width:0}
+.side-top{order:-2}.side-tools{order:-1;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0 max(3vw,16px)}
+.side-tools>.btn,.side-tools>button,.side-tools summary.btn{width:auto;min-height:34px;padding:3px 11px;font-size:11.5px}
+.side-tools .lang{margin-top:0}
+.side-tools details.menu .pop{position:absolute;left:0;right:auto;top:42px;bottom:auto}
+.ctx{position:static;gap:8px 16px}.ctx .ci b{max-width:200px}.ctx .ci:nth-child(2),.ctx .ci:nth-child(3),.ctx .ci:nth-child(4){display:none}
+.grid-legend{grid-template-columns:1fr}}
+
+.ck-c .chip.ok{border-color:var(--ok);color:var(--ok)}.chip.al{background:var(--flag-bg);border-color:var(--flag-bg);color:#fff}
+.gl-item.hit{border-left:4px solid var(--accent);padding-left:12px;background:var(--panel)}
+table.sum{width:100%}
 @media(prefers-reduced-motion:no-preference){.prog i{transition:width .2s}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="bar">
+<div class="app">
+<aside class="side" id="side">
+  <div class="side-top">
     <h1><a href="#home">Causal Impact</a></h1>
-    <span class="muted small" id="engv">Engine loading</span>
-    <span class="sp"></span>
+    <span id="engv">Engine loading</span>
+  </div>
+  <div class="side-prog" id="sideProg"></div>
+  <nav class="steps" id="steps" aria-label="Steps"></nav>
+  <div class="side-tools">
+    <button id="newTest" type="button">New test</button>
     <button type="button" id="demoBtn">Demo</button>
+    <a class="btn" href="#history" id="histBtn">History</a>
+    <details class="menu" id="presetMenu"><summary class="btn" id="presetSum">Presets</summary><div class="pop" id="presetPop"></div></details>
     <a class="btn" href="#readme" id="readmeBtn">Read me</a>
     <a class="btn" href="#glossary" id="glossBtn">Glossary</a>
-    <details class="menu" id="presetMenu"><summary class="btn" id="presetSum">Presets</summary><div class="pop" id="presetPop"></div></details>
-    <a class="btn" href="#history" id="histBtn">History</a>
-    <button id="newTest" type="button">New test</button>
     <div class="lang" id="langSw" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
   </div>
-  <nav class="steps" id="steps"></nav>
-</header>
-<main id="view"></main>
+</aside>
+<div class="work">
+  <div class="ctx" id="ctx" hidden></div>
+  <div class="cols nochecks" id="cols">
+    <main id="view"></main>
+    <aside class="checks" id="checks" hidden aria-label="Protocol checks"></aside>
+  </div>
+</div>
+</div>
+<div class="qpop" id="qpop" role="dialog" hidden></div>
 <div class="status" id="status" hidden><span id="statusText"></span><span class="prog" id="progWrap" hidden><i id="progBar"></i></span><span class="sp" style="flex:1"></span><button type="button" id="cancelJob" hidden>Cancel</button><button type="button" id="closeStatus">Dismiss</button></div>
 <script type="text/plain" id="engine-src">// Causal Impact engine: Bayesian structural time series in JavaScript.
 // Mirrors the defaults of the R packages CausalImpact (Brodersen et al., 2015) and bsts:
@@ -1563,19 +1641,25 @@ function stepStatus(k) {
 }
 function renderSteps() {
   const cur = route(), s = $('#steps');
-  // Links are built once and updated in place, so the underline can slide between steps
+  // Links are built once and updated in place, so the marker can slide between steps
   if (s.querySelectorAll('a').length !== STEPS.length) s.innerHTML = STEPS.map(([k]) => `<a href="#${k}"></a>`).join('') + '<span class="ind" aria-hidden="true"></span>';
+  let done = 0;
   STEPS.forEach(([k, en, fr], i) => {
-    const el = s.querySelector(`a[href="#${k}"]`); const [c, t] = stepStatus(k);
+    const el = s.querySelector(`a[href="#${k}"]`); const [c, t] = stepStatus(k); if (c === 'st-ok') done++;
     el.className = k === cur ? 'on' : ''; if (k === cur) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current');
-    el.innerHTML = `<b>${i + 1}. ${L(en, fr)}</b><span class="${c}">${esc(t) || '&nbsp;'}</span>`;
+    el.innerHTML = `<span class="sn" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="sx"><b>${L(en, fr)}</b><span class="${c}">${esc(t) || '&nbsp;'}</span></span>`;
   });
-  const a = s.querySelector('a.on'); if (a && s.scrollWidth > s.clientWidth) s.scrollLeft = Math.max(0, a.offsetLeft - (s.clientWidth - a.offsetWidth) / 2);
+  $('#sideProg').innerHTML = S.data ? `${L('Progress', 'Avancement')} <b>${done} / ${STEPS.length}</b><span class="pbar"><i style="width:${Math.round((done / STEPS.length) * 100)}%"></i></span>` : '';
+  const vert = getComputedStyle(s).flexDirection === 'column';
+  const a = s.querySelector('a.on'); if (!vert && a && s.scrollWidth > s.clientWidth) s.scrollLeft = Math.max(0, a.offsetLeft - (s.clientWidth - a.offsetWidth) / 2);
   const ind = s.querySelector('.ind');
-  if (!ind.dataset.placed) { ind.style.transition = 'none'; requestAnimationFrame(() => { ind.style.transition = ''; }); ind.dataset.placed = '1'; }
-  if (a) { ind.style.transform = `translateX(${a.offsetLeft}px)`; ind.style.width = `${a.offsetWidth}px`; ind.style.opacity = '1'; } else ind.style.opacity = '0';
+  if (ind.dataset.placed !== String(vert)) { ind.style.transition = 'none'; requestAnimationFrame(() => { ind.style.transition = ''; }); ind.dataset.placed = String(vert); }
+  if (!a) { ind.style.opacity = '0'; return; }
+  ind.style.opacity = '1';
+  if (vert) { ind.style.transform = `translateY(${a.offsetTop}px)`; ind.style.height = `${a.offsetHeight}px`; ind.style.width = ''; }
+  else { ind.style.transform = `translateX(${a.offsetLeft}px)`; ind.style.width = `${a.offsetWidth}px`; ind.style.height = ''; }
 }
-let resizeT; window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(renderSteps, 120); });
+let resizeT; window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { renderSteps(); setCtxH(); hideQ(); }, 120); });
 function renderChrome() {
   document.documentElement.lang = LANG;
   $('#engv').textContent = engLabel();
@@ -1587,21 +1671,156 @@ function renderChrome() {
   if (!newArmed) $('#newTest').textContent = L('New test', 'Nouveau test');
   $('#cancelJob').textContent = L('Cancel', 'Annuler'); $('#closeStatus').textContent = L('Dismiss', 'Fermer');
   $$('#langSw button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+  $('#steps').setAttribute('aria-label', L('Steps', 'Étapes')); $('#checks').setAttribute('aria-label', L('Protocol checks', 'Contrôles du protocole'));
   const r = route();
   [['histBtn', 'history'], ['readmeBtn', 'readme'], ['glossBtn', 'glossary']].forEach(([id, k]) => $('#' + id).classList.toggle('on', r === k));
 }
+
+// ---------------- Context bar: the test at a glance and the step's main action
+const setCtxH = () => { const c = $('#ctx'); document.documentElement.style.setProperty('--ctxh', `${c.hidden || getComputedStyle(c).position !== 'sticky' ? 0 : c.offsetHeight}px`); };
+function ctxAction(r) {
+  const i = STEPS.findIndex((s) => s[0] === r);
+  const next = () => (i < STEPS.length - 1 ? { html: `<a class="btn primary" id="ctxGo" href="#${STEPS[i + 1][0]}">${L('Next', 'Suivant')}${L(': ', ' : ')}${L(STEPS[i + 1][1], STEPS[i + 1][2])} <span class="arr r" aria-hidden="true">→</span></a>` } : null);
+  const toSheet = () => ({ html: `<a class="btn primary" id="ctxGo" href="#sheet">${L('Go to the test sheet', 'Aller à la fiche de test')}</a>` });
+  const run = (label, fn, isJob = true) => ({ html: `<button type="button" class="primary" ${isJob ? 'data-run' : ''} id="ctxGo">${label}</button>`, on: fn });
+  const click = (sel) => () => { const b = $(sel); if (b && !b.disabled) b.click(); };
+  switch (r) {
+    case 'data': case 'design': case 'covariates': return next();
+    case 'validation': return R.holdout?.sig === sigVal() || R.placebo?.sig === sigVal() ? next() : run(L('Run hold-out and placebos', 'Lancer hold-out et placebos'), click('#runAll'));
+    case 'sheet': return frozen() ? next() : run(L('Freeze and run the analysis', "Figer et lancer l'analyse"), click('#freeze'), false);
+    case 'analysis': return !frozen() ? toSheet() : R.analysis?.sig === S.sheet.frozen.at ? next() : run(L('Run the analysis', "Lancer l'analyse"), runAnalysis);
+    case 'sensitivity':
+      if (!frozen()) return toSheet();
+      if (R.sens?.sig === S.sheet.frozen.at + JSON.stringify(S.val.shift)) return R.analysis?.sig === S.sheet.frozen.at ? run(L('Slides (PowerPoint)', 'Slides (PowerPoint)'), () => exportSlides(), false) : null;
+      return run(L('Run sensitivity', 'Lancer la sensibilité'), click('#runS'));
+  }
+  return null;
+}
+function renderCtx(r, isStep) {
+  const c = $('#ctx'); c.hidden = !(isStep && S.data);
+  if (c.hidden) { c.innerHTML = ''; setCtxH(); return; }
+  const d = S.design, p = periods(), n = selected().length, act = ctxAction(r);
+  const it = (k, v, t = '') => `<span class="ci">${k}<b${t ? ` title="${esc(t)}"` : ''}>${v}</b></span>`;
+  const per = (a, b, k) => (p.ok ? `${fShort(a)} → ${fShort(b)} · ${k} ${L('d', 'j')}` : '—');
+  c.innerHTML = it('KPI', esc(d.kpi || '—'), d.kpi) + it(L('Pre-period', 'Pré-période'), per(d.preStart, d.preEnd, p.nPre)) + it(L('Post-period', 'Post-période'), per(d.intervention, d.postEnd, p.nPost))
+    + it(L('Covariates', 'Covariables'), n) + it(L('Test sheet', 'Fiche'), (frozen() ? L('Frozen', 'Figée') : L('Draft', 'Brouillon')) + (S.demo ? ` · ${L('Demo', 'Démo')}` : '')) + '<span class="sp"></span>' + (act ? act.html : '');
+  if (act && act.on) $('#ctxGo').addEventListener('click', act.on);
+  setCtxH();
+}
+
+// ---------------- Live protocol checks, beside the settings
+const CHECK_STEPS = ['data', 'design', 'covariates', 'validation'];
+function renderChecks(r) {
+  const c = $('#checks'), show = !!S.data && CHECK_STEPS.includes(r);
+  c.hidden = !show; $('#cols').classList.toggle('nochecks', !show);
+  if (!show) { c.innerHTML = ''; return; }
+  const f = protocolFlags(), w = f.filter((x) => x[0] === 'warn').length, ok = f.filter((x) => x[0] === 'pass').length;
+  c.innerHTML = `<h3>${L('Protocol checks', 'Contrôles du protocole')}</h3><div class="ck-c"><span class="chip ok">${ok} OK</span><span class="chip${w ? ' al' : ''}">${w} ${w > 1 ? L('alerts', 'alertes') : L('alert', 'alerte')}</span></div>${flagList(f)}<p class="small muted">${L('Updated as you change the settings. They are stamped into the test sheet when you freeze it.', 'Mis à jour à chaque réglage. Ils sont reportés dans la fiche de test au moment du gel.')}</p>`;
+}
+
+// ---------------- "?" definitions next to the notions of the glossary
+// [glossary term (English key), label starts, normalised, both languages]. Specific labels first.
+const TERM_LABELS = [
+  ['Sensitivity', ['pre-period start shift', 'decalage du debut de pre-periode']],
+  ['Left-out days (ramp-up)', ['left-out days', 'jours exclus', 'ramp-up', 'montee en charge']],
+  ['Pre-period correlation', ['pre-period correlation', 'correlation en pre-periode', 'correlation pre', 'corr. pre', 'corr pre']],
+  ['Pre-period', ['pre-period', 'pre-periode']],
+  ['Intervention date', ['intervention']],
+  ['Post / pre ratio', ['post / pre', 'ratio post', 'post/pre']],
+  ['Post-period', ['post-period', 'post-periode']],
+  ['Weekly seasonality', ['weekly seasonality', 'saisonnalite hebdomadaire']],
+  ['Level prior', ['level prior', 'prior de niveau']],
+  ['Iterations', ['iterations']],
+  ['Seed', ['seed']],
+  ['Business threshold', ['business threshold', 'seuil business']],
+  ['H0 and H1', ['h0', 'h1']],
+  ['Confounding events', ['confounding events', 'evenements parasites']],
+  ['Tracking prerequisites', ['tracking prerequisites', 'prerequis de tracking', 'prerequis tracking']],
+  ['KPI (target series)', ['kpi', 'target kpi']],
+  ['Isolated spike', ['isolated spike', 'pic isole', 'pics isoles', 'isolated spikes', 'spikes', 'pics']],
+  ['H-A status', ['h-a status', 'statut h-a', 'h-a']],
+  ['Covariate category', ['category', 'categorie']],
+  ['Hold-out', ['hold-out', 'duree du hold-out', 'hold-out length', 'hold-out duration']],
+  ['MAPE', ['mape']],
+  ['Coverage', ['coverage', 'couverture']],
+  ['Bias', ['bias', 'biais']],
+  ['Placebo window and minimum history', ['placebo window', 'fenetre placebo', 'minimum history', 'historique minimum']],
+  ['False positive rate', ['false positive', 'faux positifs', 'taux de faux positifs']],
+  ['Placebo', ['placebo']],
+  ['MDE (minimum detectable effect)', ['mde', 'detection of injected uplifts', 'detection des uplifts injectes', 'injected uplift', 'uplift injecte']],
+  ['Go / No-go', ['go / no-go']],
+  ['Data fingerprint', ['data fingerprint', 'empreinte des donnees']],
+  ['Deviation log', ['deviation log', 'journal des ecarts']],
+  ['Confidence grid', ['confidence grid', 'grille de confiance']],
+  ['Relative effect (uplift)', ['relative effect', 'effet relatif', 'rel. effect']],
+  ['95% interval', ['95% interval', 'intervalle a 95', '95% ci', 'ic a 95']],
+  ['Confidence (probability of a causal effect)', ['confidence', 'confiance', 'posterior probability of a causal effect', "probabilite a posteriori d'un effet causal"]],
+  ['Pointwise and cumulative effect', ['pointwise effect', 'effet ponctuel', 'cumulative effect', 'effet cumule', 'cum. effect']],
+  ['Absolute effect', ['absolute effect', 'effet absolu']],
+  ['Posterior tail-area probability (p)', ['posterior tail-area', 'probabilite a posteriori de queue']],
+  ['Inclusion probability', ['inclusion probability', "probabilite d'inclusion"]],
+  ['Coefficient (standardised, original scale)', ['coef.', 'coefficient']],
+  ['Posterior σ', ['posterior σ', 'σ a posteriori']],
+  ['Counterfactual', ['observed and counterfactual', 'observe et contrefactuel', 'counterfactual', 'contrefactuel']],
+  ['Covariate (control series)', ['covariates', 'covariables', 'covariate', 'covariable']],
+];
+let TERMS = null; // resolved on first use: GLOSSARY is declared further down
+const nrmT = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
+function termOf(text) {
+  const t = nrmT(text); if (!t) return -1;
+  TERMS = TERMS || TERM_LABELS.map(([g, ps]) => [GLOSSARY.findIndex((x) => x[1][0] === g), ps]).filter(([i]) => i >= 0);
+  for (const [i, ps] of TERMS) for (const p of ps) if (t.startsWith(p) && !/[a-z0-9]/.test(t.charAt(p.length))) return i;
+  return -1;
+}
+function decorateTerms(root) {
+  const k = LANG === 'fr' ? 2 : 1, seen = new Set(); // one "?" per notion and page
+  root.querySelectorAll('.field>span, label.check, th, .tile .k, h3, .kv td:first-child, table.sum td:first-child').forEach((el) => {
+    if (el.querySelector('.q') || el.closest('.legend')) return;
+    const i = termOf(el.textContent); if (i < 0 || seen.has(i)) return; seen.add(i);
+    const t = GLOSSARY[i][k][0];
+    el.insertAdjacentHTML('beforeend', `<button type="button" class="q" data-gi="${i}" aria-expanded="false" aria-label="${esc(L('Definition: ', 'Définition : ') + t)}">?</button>`);
+  });
+}
+let qBtn = null, glossFocus = null;
+function hideQ() { const p = $('#qpop'); if (!p || p.hidden) return; p.hidden = true; if (qBtn) qBtn.setAttribute('aria-expanded', 'false'); qBtn = null; }
+function showQ(b) {
+  hideQ(); const i = +b.dataset.gi; const [t, d] = GLOSSARY[i][LANG === 'fr' ? 2 : 1]; const p = $('#qpop');
+  p.setAttribute('aria-label', t);
+  p.innerHTML = `<b>${esc(t)}</b><p>${esc(d)}</p><a href="#glossary" data-gi="${i}">${L('See in the glossary', 'Voir dans le lexique')} →</a>`;
+  p.hidden = false; qBtn = b; b.setAttribute('aria-expanded', 'true');
+  const r = b.getBoundingClientRect(), w = Math.min(340, innerWidth - 24); p.style.width = `${w}px`;
+  p.style.left = `${Math.round(Math.min(innerWidth - w - 12, Math.max(12, r.left - 14)) + scrollX)}px`;
+  const below = r.bottom + 8 + p.offsetHeight < innerHeight || r.top < p.offsetHeight + 8;
+  p.style.top = `${Math.round((below ? r.bottom + 8 : r.top - p.offsetHeight - 8) + scrollY)}px`;
+}
+// Capture phase: the "?" sits inside labels and table headers, so it must not tick the box or sort the column
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('button.q');
+  if (b) { e.preventDefault(); e.stopPropagation(); if (qBtn === b) hideQ(); else showQ(b); return; }
+  const g = e.target.closest && e.target.closest('#qpop a[data-gi]');
+  if (g) { glossFocus = +g.dataset.gi; hideQ(); if (route() === 'glossary') render(); return; }
+  if (!e.composedPath().includes($('#qpop'))) hideQ();
+}, true);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && qBtn) { const b = qBtn; hideQ(); b.focus(); } });
+
 function render() {
+  hideQ();
   renderChrome(); renderSteps(); renderPresets();
-  const r = route();
+  const r = route(), si = STEPS.findIndex((s) => s[0] === r), isStep = si >= 0;
   document.body.classList.toggle('home', r === 'home');
+  renderCtx(r, isStep); renderChecks(r);
   if (r === 'home') { vHome(); return; }
   if (r === 'history') { vHistory(); return; }
   if (r === 'readme') { vReadme(); return; }
   if (r === 'glossary') { vGlossary(); return; }
   if (r !== 'data' && !S.data) { view.innerHTML = `<div class="empty">${L('Import a dataset first.', "Importez d'abord un jeu de données.")} <a href="#data">${L('Go to Data', 'Aller à Données')}</a></div>`; return; }
   ({ data: vData, design: vDesign, covariates: vCovs, validation: vVal, sheet: vSheet, analysis: vAnalysis, sensitivity: vSens })[r]();
+  const h2 = view.querySelector('h2'); if (h2) h2.insertAdjacentHTML('beforebegin', `<span class="h2n">${String(si + 1).padStart(2, '0')} / ${String(STEPS.length).padStart(2, '0')}</span>`);
   if (S.data) view.insertAdjacentHTML('beforeend', stepNav(r));
   if (S.demo) { view.insertAdjacentHTML('afterbegin', demoBanner()); $('#exitDemo').addEventListener('click', (e) => { e.preventDefault(); exitDemo(); }); }
+  // One loud action per screen: when the context bar carries it, the in-page buttons step back
+  if (!$('#ctx').hidden && $('#ctxGo')) view.querySelectorAll('button.primary').forEach((b) => b.classList.remove('primary'));
+  decorateTerms(view);
   refreshButtons();
 }
 function stepNav(k) {
@@ -1616,6 +1835,11 @@ function enterView() { view.classList.remove('enter'); void view.offsetWidth; vi
 function setLang(l) { if (l === LANG || (l !== 'en' && l !== 'fr')) return; LANG = l; try { localStorage.setItem(LKEY, l); } catch (e) { /* storage unavailable */ } render(); }
 $$('#langSw button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
 $('#demoBtn').addEventListener('click', (e) => askDemo(e.currentTarget));
+$('#presetMenu').addEventListener('toggle', (e) => {
+  const m = e.currentTarget, pop = $('#presetPop'); pop.style.left = pop.style.bottom = '';
+  if (!m.open || getComputedStyle(pop).position !== 'fixed') return;
+  const r = $('#presetSum').getBoundingClientRect(); pop.style.left = `${Math.round(r.right + 12)}px`; pop.style.bottom = `${Math.max(12, Math.round(innerHeight - r.bottom))}px`;
+});
 // Presets menu: any click outside it, or Escape, closes it (composedPath survives re-rendered content)
 document.addEventListener('click', (e) => { const m = $('#presetMenu'); if (m && m.open && !e.composedPath().includes(m)) m.open = false; });
 document.addEventListener('keydown', (e) => { const m = $('#presetMenu'); if (e.key === 'Escape' && m && m.open) { m.open = false; $('#presetSum').focus(); } });
@@ -1775,7 +1999,6 @@ function vDesign() {
     <label class="field"><span>Seed</span><input type="number" min="1" step="1" data-k="design.seed" value="${esc(d.seed)}" ${fz}></label>
   </div>
   <p class="small muted">${L('Static regression, spike-and-slab prior, data standardised on the pre-period, as in R CausalImpact.', 'Régression statique, prior spike-and-slab, données standardisées sur la pré-période, comme dans R CausalImpact.')}</p>
-  <h3>${L('Protocol checks', 'Contrôles du protocole')}</h3>${flagList(protocolFlags().slice(0, 6))}
   <div class="sec"><h3>${L('Framing (optional, frozen with the test sheet)', 'Cadrage (facultatif, figé avec la fiche de test)')}</h3>
   <div class="grid">${ta('decision', L('Business decision informed', 'Décision business éclairée'), L('Renew wave 3 at the same budget?', 'Reconduire la vague 3 au même budget ?'))}${ta('event', L('Event tested', 'Événement testé'), L('Levers, wave, scope', 'Leviers, vague, périmètre'))}${ta('h0', 'H0')}${ta('h1', 'H1', L('Effect independent of seasonality, market demand, competition…', 'Effet indépendant de la saisonnalité, de la demande marché, de la concurrence…'))}
   ${ta('kpi2', L('KPI priority 2', 'KPI priorité 2'))}${ta('kpi3', L('KPI priority 3', 'KPI priorité 3'))}${ta('eventsPre', L('Confounding events, pre-period', 'Événements parasites, pré-période'))}${ta('eventsPost', L('Confounding events, post-period', 'Événements parasites, post-période'))}${ta('tracking', L('Tracking prerequisites', 'Prérequis tracking'), L('Media vs CRM gap, conversion stability', 'Écart média / CRM, stabilité des conversions'))}
@@ -1856,7 +2079,7 @@ function vVal() {
     <h3>${L('Detection of injected uplifts', 'Détection des uplifts injectés')}</h3><div class="scroll"><table style="max-width:520px"><thead><tr><th>${L('Injected uplift', 'Uplift injecté')}</th><th class="n">${L('Windows detected', 'Fenêtres détectées')}</th><th></th></tr></thead><tbody>${o.detection.map((x) => `<tr><td>${pct(x.uplift, 0)}</td><td class="n">${pct(x.share, 0, false)}</td><td><span class="bar-in"><i style="width:${Math.round((x.share || 0) * 100)}%"></i></span></td></tr>`).join('')}</tbody></table></div>
     <div class="row"><button type="button" id="plCsv">${L('Placebos (CSV)', 'Placebos (CSV)')}</button></div>` : `<p class="muted small">${L('No window was run.', 'Aucune fenêtre lancée.')}</p>`;
   } else h += `<p class="muted small" data-pending="placebos">${L('Not run.', 'Non lancé.')}</p>`;
-  h += `</div><div class="sec"><h3>${L('Protocol checks', 'Contrôles du protocole')}</h3>${flagList(protocolFlags())}</div>`;
+  h += '</div>';
   view.innerHTML = h;
   $('#runAll').addEventListener('click', async () => { await runHoldout(); if (valCfg().wins.length) await runPlacebos(); });
   $('#runHold').addEventListener('click', runHoldout);
@@ -1991,14 +2214,21 @@ function vAnalysis() {
   }
   const sm = A.summary, av = sm.average, cu = sm.cumulative; const thr = d.framing.threshold;
   const ci = (a, b, f) => `[${f(a)} ; ${f(b)}]`;
-  h += `<div class="hero"><div><div class="small muted">${L('Relative effect, post-period average', 'Effet relatif, moyenne de la post-période')}</div><div class="big">${pct(av.relEffect)}</div><div>${L(`95% interval [${pct(av.relEffectLower)} ; ${pct(av.relEffectUpper)}] · confidence ${pct(sm.probCausal, 1, false)}`, `Intervalle à 95 % [${pct(av.relEffectLower)} ; ${pct(av.relEffectUpper)}] · confiance ${pct(sm.probCausal, 1, false)}`)}</div>
-  ${thr !== '' && thr != null ? `<div class="small muted">${L(`Lower bound ${pct(av.relEffectLower)} vs business threshold +${esc(thr)}%`, `Borne basse ${pct(av.relEffectLower)} vs seuil business +${esc(dec(thr))} %`)}</div>` : ''}</div>
-  <div><div class="small muted" style="margin-bottom:4px">${L('Confidence grid (legend, not a verdict)', 'Grille de confiance (légende, pas un verdict)')}</div><div class="legend">${BANDS().map(([k, l, t]) => `<div class="${k === A.band ? 'cur' : ''}"><b>${l}</b>${t}</div>`).join('')}</div></div></div>
-  <h3>${L('Observed, counterfactual, pointwise and cumulative effect', 'Observé, contrefactuel, effet ponctuel et cumulé')}</h3>
-  <div class="fig" id="f1"></div><div class="fig s" id="f2"></div><div class="fig s" id="f3"></div>
-  <p class="small muted">${L('Light line: observed. Orange dashed: counterfactual prediction with its 95% interval. Dashed vertical line: intervention.', 'Trait clair : observé. Tirets orange : contrefactuel prédit et son intervalle à 95 %. Pointillé vertical : intervention.')}</p>
-  <div class="row"><button type="button" id="aPng">${L('Charts (PNG)', 'Graphiques (PNG)')}</button><button type="button" id="aCsv">${L('CSV results', 'CSV des résultats')}</button><button type="button" id="aR">${L('R script', 'Script R')}</button><button type="button" id="aIn">${L('Input CSV for R', "CSV d'entrée pour R")}</button><button type="button" id="aRcopy">${L('Copy R script', 'Copier le script R')}</button><button type="button" id="aPpt">${L('Slides (PowerPoint)', 'Slides (PowerPoint)')}</button></div>
-  <h3>${L('Summary', 'Synthèse')}</h3><div class="scroll"><table style="max-width:760px"><thead><tr><th></th><th class="n">${L('Average', 'Moyenne')}</th><th class="n">${L('Cumulative', 'Cumul')}</th></tr></thead><tbody>
+  const band = BANDS().find(([k]) => k === A.band);
+  h += `<div class="dash">
+  <div class="tile big"><div class="k">${L('Relative effect', 'Effet relatif')}</div><div class="v" id="effBig">${pct(av.relEffect)}</div><div class="s">${L('Post-period average', 'Moyenne de la post-période')}</div></div>
+  <div class="tile"><div class="k">${L('95% interval', 'Intervalle à 95 %')}</div><div class="v">[${pct(av.relEffectLower)} ; ${pct(av.relEffectUpper)}]</div><div class="s">${thr !== '' && thr != null ? L(`Lower bound ${pct(av.relEffectLower)} vs business threshold +${esc(thr)}%`, `Borne basse ${pct(av.relEffectLower)} vs seuil business +${esc(dec(thr))} %`) : L('No business threshold set', 'Pas de seuil business')}</div></div>
+  <div class="tile"><div class="k">${L('Confidence', 'Confiance')}</div><div class="v">${pct(sm.probCausal, 1, false)}</div><div class="s">${band ? esc(band[1]) : ''}</div></div>
+  <div class="tile"><div class="k">${L('Cumulative effect', 'Effet cumulé')}</div><div class="v">${sgn(cu.absEffect, 0)}</div><div class="s">[${sgn(cu.absEffectLower, 0)} ; ${sgn(cu.absEffectUpper, 0)}]</div></div></div>
+  <div class="grid-legend"><span class="k">${L('Confidence grid', 'Grille de confiance')}<br>${L('(legend, not a verdict)', '(légende, pas un verdict)')}</span><div class="legend">${BANDS().map(([k, l, t]) => `<div class="${k === A.band ? 'cur' : ''}"><b>${l}</b>${t}</div>`).join('')}</div></div>
+  <div class="panel"><h3>${L('Observed and counterfactual', 'Observé et contrefactuel')}</h3><div class="fig" id="f1"></div>
+  <p class="small muted">${L('Light line: observed. Orange dashed: counterfactual prediction with its 95% interval. Dashed vertical line: intervention.', 'Trait clair : observé. Tirets orange : contrefactuel prédit et son intervalle à 95 %. Pointillé vertical : intervention.')}</p></div>
+  <div class="two"><div class="panel"><h3>${L('Pointwise effect', 'Effet ponctuel')}</h3><div class="fig s" id="f2"></div></div><div class="panel"><h3>${L('Cumulative effect', 'Effet cumulé')}</h3><div class="fig s" id="f3"></div></div></div>
+  <div class="exports"><div class="xg"><span class="xl">${L('Charts', 'Graphiques')}</span><button type="button" id="aPng">PNG</button></div>
+  <div class="xg"><span class="xl">${L('Results', 'Résultats')}</span><button type="button" id="aCsv">CSV</button></div>
+  <div class="xg"><span class="xl">R</span><button type="button" id="aR">${L('Script', 'Script')}</button><button type="button" id="aIn">${L('Input CSV', "CSV d'entrée")}</button><button type="button" id="aRcopy">${L('Copy the script', 'Copier le script')}</button></div>
+  <div class="xg"><span class="xl">${L('Presentation', 'Présentation')}</span><button type="button" id="aPpt">${L('Slides (PowerPoint)', 'Slides (PowerPoint)')}</button></div></div>
+  <div class="two"><div><h3>${L('Summary', 'Synthèse')}</h3><div class="scroll"><table class="sum"><thead><tr><th></th><th class="n">${L('Average', 'Moyenne')}</th><th class="n">${L('Cumulative', 'Cumul')}</th></tr></thead><tbody>
   <tr><td>${L('Actual', 'Observé')}</td><td class="n">${num(av.actual, 1)}</td><td class="n">${num(cu.actual, 0)}</td></tr>
   <tr><td>${L('Prediction (s.d.)', 'Prédiction (é.-t.)')}</td><td class="n">${num(av.pred, 1)} (${num(av.predSd, 1)})</td><td class="n">${num(cu.pred, 0)} (${num(cu.predSd, 0)})</td></tr>
   <tr><td>${L('95% CI', 'IC à 95 %')}</td><td class="n">${ci(av.predLower, av.predUpper, (x) => num(x, 1))}</td><td class="n">${ci(cu.predLower, cu.predUpper, (x) => num(x, 0))}</td></tr>
@@ -2007,10 +2237,10 @@ function vAnalysis() {
   <tr><td>${L('Relative effect (s.d.)', 'Effet relatif (é.-t.)')}</td><td class="n">${pct(av.relEffect)} (${pct(av.relEffectSd, 1, false)})</td><td class="n">${pct(cu.relEffect)} (${pct(cu.relEffectSd, 1, false)})</td></tr>
   <tr><td>${L('95% CI', 'IC à 95 %')}</td><td class="n">${ci(av.relEffectLower, av.relEffectUpper, pct)}</td><td class="n">${ci(cu.relEffectLower, cu.relEffectUpper, pct)}</td></tr>
   <tr><td>${L('Posterior tail-area probability p', 'Probabilité a posteriori de queue p')}</td><td class="n" colspan="2">${dec(sm.pValue.toFixed(4))}</td></tr>
-  <tr><td>${L('Posterior probability of a causal effect', "Probabilité a posteriori d'un effet causal")}</td><td class="n" colspan="2">${pct(sm.probCausal, 2, false)}</td></tr></tbody></table></div>
-  <h3>${L('Covariates', 'Covariables')}</h3>${A.covariates.length ? `<div class="scroll"><table style="max-width:860px"><thead><tr><th>${L('Covariate', 'Covariable')}</th><th>${L('Inclusion probability', "Probabilité d'inclusion")}</th><th class="n">${L('Coef. (standardised)', 'Coef. (standardisé)')}</th><th class="n">${L('Coef. (original scale)', "Coef. (échelle d'origine)")}</th></tr></thead><tbody>${[...A.covariates].sort((a, b) => b.inclusionProb - a.inclusionProb).map((c) => `<tr><td>${esc(c.name)}</td><td><span class="bar-in"><i style="width:${Math.round(c.inclusionProb * 100)}%"></i></span>${num(c.inclusionProb, 2)}</td><td class="n">${num(c.coefStd, 3)}</td><td class="n">${num(c.coefOriginal, 4)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="muted small">${L('No covariate in the model.', 'Aucune covariable dans le modèle.')}</p>`}
-  ${A.covariatesDropped.length ? `<p class="small">${L('Dropped by the engine: ', 'Écartées par le moteur : ')}${A.covariatesDropped.map((x) => `${esc(x.name)} (${esc(dropReason(x.reason))})`).join(', ')}.</p>` : ''}
-  <h3>${L('Model details', 'Détails du modèle')}</h3><table class="kv" style="max-width:760px"><tbody>
+  <tr><td>${L('Posterior probability of a causal effect', "Probabilité a posteriori d'un effet causal")}</td><td class="n" colspan="2">${pct(sm.probCausal, 2, false)}</td></tr></tbody></table></div></div>
+  <div><h3>${L('Covariates', 'Covariables')}</h3>${A.covariates.length ? `<div class="scroll"><table><thead><tr><th>${L('Covariate', 'Covariable')}</th><th>${L('Inclusion probability', "Probabilité d'inclusion")}</th><th class="n">${L('Coef. (standardised)', 'Coef. (standardisé)')}</th><th class="n">${L('Coef. (original scale)', "Coef. (échelle d'origine)")}</th></tr></thead><tbody>${[...A.covariates].sort((a, b) => b.inclusionProb - a.inclusionProb).map((c) => `<tr><td>${esc(c.name)}</td><td><span class="bar-in"><i style="width:${Math.round(c.inclusionProb * 100)}%"></i></span>${num(c.inclusionProb, 2)}</td><td class="n">${num(c.coefStd, 3)}</td><td class="n">${num(c.coefOriginal, 4)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="muted small">${L('No covariate in the model.', 'Aucune covariable dans le modèle.')}</p>`}
+  ${A.covariatesDropped.length ? `<p class="small">${L('Dropped by the engine: ', 'Écartées par le moteur : ')}${A.covariatesDropped.map((x) => `${esc(x.name)} (${esc(dropReason(x.reason))})`).join(', ')}.</p>` : ''}</div></div>
+  <h3>${L('Model details', 'Détails du modèle')}</h3><table class="kv" style="max-width:860px"><tbody>
   <tr><td>${L('Engine', 'Moteur')}</td><td>${esc(A.engine)} · ${L(`${A.options.niter} iterations, burn-in ${A.burnIn}`, `${A.options.niter} itérations, burn-in ${A.burnIn}`)} · seed ${A.options.seed}</td></tr>
   <tr><td>${L('Components', 'Composantes')}</td><td>${L(`Local level${A.options.nseasons > 1 ? ' + weekly seasonality' : ''} · level prior ${A.options.priorLevelSd} · ${A.covariatesUsed.length} covariates, static spike-and-slab regression`, `Niveau local${A.options.nseasons > 1 ? ' + saisonnalité hebdomadaire' : ''} · prior de niveau ${dec(A.options.priorLevelSd)} · ${A.covariatesUsed.length} covariable${A.covariatesUsed.length > 1 ? 's' : ''}, régression statique spike-and-slab`)}</td></tr>
   <tr><td>${L('Posterior σ (original scale)', "σ a posteriori (échelle d'origine)")}</td><td>${L('observation', 'observation')} ${num(A.sigma.obs, 2)} · ${L('level', 'niveau')} ${num(A.sigma.level, 2)}${A.options.nseasons > 1 ? ` · ${L('seasonal', 'saisonnier')} ${num(A.sigma.seasonal, 2)}` : ''}</td></tr>
@@ -2691,8 +2921,8 @@ function vReadme() { view.innerHTML = `<div class="doc">${README[LANG]}</div>`; 
 function vGlossary() {
   const k = LANG === 'fr' ? 2 : 1; const nrm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const groups = GLOSSARY_GROUPS.map(([g, en, fr]) => {
-    const items = GLOSSARY.filter((x) => x[0] === g).map((x) => x[k]).sort((a, b) => a[0].localeCompare(b[0], LANG));
-    return `<section class="gl-group" data-g="${g}"><h3 id="gl-${g}">${L(en, fr)}</h3><dl class="gl">${items.map(([t, d]) => `<div class="gl-item" data-s="${esc(nrm(t + ' ' + d))}"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></section>`;
+    const items = GLOSSARY.map((x, i) => [...x[k], i]).filter((x, i) => GLOSSARY[i][0] === g).sort((a, b) => a[0].localeCompare(b[0], LANG));
+    return `<section class="gl-group" data-g="${g}"><h3 id="gl-${g}">${L(en, fr)}</h3><dl class="gl">${items.map(([t, d, i]) => `<div class="gl-item" id="gl-i-${i}" data-s="${esc(nrm(t + ' ' + d))}"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></section>`;
   }).join('');
   view.innerHTML = `<div class="doc"><h2>${L('Glossary', 'Lexique')}</h2><p class="lead">${L('The notions used by the tool and the protocol, grouped by theme. The <a href="#readme">Read me</a> shows them in the order of a test.', 'Les notions utilisées par l\'outil et le protocole, regroupées par thème. Le <a href="#readme">mode d\'emploi</a> les présente dans l\'ordre d\'un test.')}</p>
   <div class="row"><input type="text" id="glq" placeholder="${esc(L('Filter terms', 'Filtrer les notions'))}" aria-label="${esc(L('Filter terms', 'Filtrer les notions'))}" style="max-width:360px"><span class="small muted" id="gln"></span></div>
@@ -2706,6 +2936,7 @@ function vGlossary() {
     n.textContent = v ? L(`${shown} term${shown > 1 ? 's' : ''}`, `${shown} notion${shown > 1 ? 's' : ''}`) : '';
   };
   q.addEventListener('input', apply);
+  if (glossFocus != null) { const it = $('#gl-i-' + glossFocus); glossFocus = null; if (it) { it.classList.add('hit'); setTimeout(() => it.scrollIntoView({ block: 'center' }), 0); } }
 }
 
 let newArmed = false;
